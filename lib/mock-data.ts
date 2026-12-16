@@ -15,6 +15,12 @@ type SeedMeme = {
 };
 
 const seeds: SeedMeme[] = [
+{"id":"village-chief","title":"이 마을에서는 이장님이 ○○임","aliases":["이장님 밈","최애 마을"],"trendPeriod":"2026-12","trendStatus":"new","shortDescription":"좋아하는 인물의 습관을 마을 규칙으로 만드는 설정 놀이.","meaning":"좋아하는 인물의 습관을 마을 규칙으로 만드는 설정 놀이.","origin":"해외 숏폼 사례가 국내에서도 소개됐다.","usage":["우리 마을 이장님은 커피 없이는 회의를 안 함."],"referenceUrl":"https://www.instablank.com/meme?month=12&year=2026","youtubeUrl":null},
+{"id":"san-chinup","title":"최산 친업 챌린지","aliases":["최산 리본","리본 턱걸이"],"trendPeriod":"2026-12","trendStatus":"new","shortDescription":"철봉에 매달린 채 리본을 입으로 푸는 챌린지.","meaning":"철봉에 매달린 채 리본을 입으로 푸는 챌린지.","origin":"에이티즈 산의 12월 9일 방송 장면이 계기로 소개됐다.","usage":["운동 챌린지에 리본 소품을 활용하는 패러디."],"referenceUrl":"https://www.instablank.com/meme?month=12&year=2026","youtubeUrl":null},
+{"id":"parrot-courtship","title":"앵무새 구애 밈","aliases":["앵무새 춤","모란앵무"],"trendPeriod":"2026-12","trendStatus":"new","shortDescription":"적극적인 쪽과 무반응인 쪽의 대비를 표현한다.","meaning":"적극적인 쪽과 무반응인 쪽의 대비를 표현한다.","origin":"앵무새 영상에서 파생된 패러디가 소개됐다.","usage":["신나게 말을 거는 친구와 조용한 친구."],"referenceUrl":"https://www.instablank.com/meme?month=12&year=2026","youtubeUrl":null},
+{"id":"aaa-pretty-girl","title":"AAA 프리티걸 챌린지","aliases":["프리티걸","리센느"],"trendPeriod":"2026-12","trendStatus":"new","shortDescription":"프리티걸 포인트 안무를 따라 하는 챌린지.","meaning":"프리티걸 포인트 안무를 따라 하는 챌린지.","origin":"리센느의 카라 리메이크 곡이 시상식에서 다시 주목받았다.","usage":["친구들과 포인트 안무 따라 하기."],"referenceUrl":"https://www.instablank.com/meme?month=12&year=2026","youtubeUrl":null},
+{"id":"babamba","title":"박성웅 바밤바","aliases":["바밤바 삼행시"],"trendPeriod":"2026-12","trendStatus":"new","shortDescription":"삼행시의 결말을 바밤바로 고정하는 말장난.","meaning":"삼행시의 결말을 바밤바로 고정하는 말장난.","origin":"박성웅의 예능 장면을 편집한 영상이 다시 소개됐다.","usage":["어떤 제시어를 받아도 마지막은 바밤바."],"referenceUrl":"https://www.instablank.com/meme?month=12&year=2026","youtubeUrl":null},
+{"id":"already-december","title":"벌써 12월이라니","aliases":["12월 성대모사"],"trendPeriod":"2026-12","trendStatus":"new","shortDescription":"연말이 빠르게 다가온 놀라움을 과장하는 성대모사.","meaning":"연말이 빠르게 다가온 놀라움을 과장하는 성대모사.","origin":"과거 방송의 독특한 억양이 연말마다 재소환된다.","usage":["달력을 보고 벌써 12월이라니!"],"referenceUrl":"https://www.instablank.com/meme?month=12&year=2026","youtubeUrl":null},
   {
     id: "jang-wonyoung-oo",
     title: "장원영 OO",
@@ -152,7 +158,7 @@ const seeds: SeedMeme[] = [
 ];
 
 export const mockMemes: Meme[] = seeds.map((seed, index) => {
-  const trendScore = seed.trendStatus === "viral" ? 94 : 86 - index;
+  const trendScore = seed.trendPeriod === "2026-12" ? 0 : seed.trendStatus === "viral" ? 94 : 86 - index;
   return {
     id: seed.id,
     slug: seed.id,
@@ -168,12 +174,12 @@ export const mockMemes: Meme[] = seeds.map((seed, index) => {
     thumbnailUrl: "/icons/icon.svg",
     trendStatus: seed.trendStatus,
     trendScore,
-    trendChange24h: seed.trendStatus === "viral" ? 140 : 72 - index * 3,
+    trendChange24h: seed.trendPeriod === "2026-12" ? 0 : seed.trendStatus === "viral" ? 140 : 72 - index * 3,
     toneTags: ["웃김", "아이러니", "트렌드형"],
     intensity: { 유머: 74, 풍자: 28, 공격성: 4 },
     usageContext: { 친구: "좋음", SNS: "좋음", 업무채팅: "주의", 공식문서: "피하기" },
     timeline: [
-      { date: seed.trendPeriod, event: "2026년 9월 트렌드 목록에 포함" },
+      { date: seed.trendPeriod, event: "월별 밈 참고자료에 수록" },
       { date: seed.trendPeriod, event: "reference_url 기반으로 초기 검증 seed에 반영" }
     ],
     categories: ["Trending Now", "New", "Korean Communities"],
@@ -188,7 +194,7 @@ export const mockMemes: Meme[] = seeds.map((seed, index) => {
         title: "검증 참고자료",
         description: "초기 검증용 reference_url입니다. 정확히 매칭되는 YouTube 원본은 아직 연결하지 않았습니다.",
         isOriginal: false,
-        isVerified: true,
+        isVerified: seed.trendPeriod !== "2026-12",
         verificationStatus: "reference_only"
       }
     ],
