@@ -63,6 +63,7 @@ export function SearchView({
 
   return (
     <section>
+      {!query && <header className="radar-edition"><span>THE INTERNET, DECODED.</span><h2>요즘 뭐가<br/>유행이지?</h2><p>밈부터 유행어까지, 맥락을 발견하세요.</p><small>{memes.length}개 콘텐츠 · 밈 아카이브</small></header>}
       <div className="search-stage">
         <label className="search-box">
           <Search size={22} />
@@ -111,7 +112,7 @@ export function SearchView({
         ))}
       </div>
 
-      <h2 className="section-title">{query ? "검색 결과" : "지금 많이 보는 밈"}</h2>
+      <h2 className="section-title">{query ? "검색 결과" : "밈 탐색"}</h2>
       {!query && (
         <button className="add-meme-btn" type="button" onClick={() => setShowSuggest(true)}>
           새 밈 제안하기
@@ -119,7 +120,7 @@ export function SearchView({
       )}
       {!query && (
         <div className="discovery-strip">
-          {memes.slice(0, 6).map((meme) => (
+          {[...memes].sort((a,b) => b.originDate.localeCompare(a.originDate)).slice(0, 6).map((meme) => (
             <button className="trend-tile" key={meme.id} type="button" onClick={() => onSelectMeme(meme)}>
               <SafeImage src={meme.thumbnailUrl} label={meme.title} />
               <span>{meme.title}</span>
