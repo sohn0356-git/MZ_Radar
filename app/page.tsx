@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { MemeQuiz } from "@/components/meme-quiz";
 import { BottomNav } from "@/components/bottom-nav";
 import { FeedView } from "@/components/feed-view";
 import { InstallPrompt } from "@/components/install-prompt";
@@ -25,7 +26,7 @@ import type { FeedItem, Meme } from "@/lib/types";
 import type { MemeSuggestionInput } from "@/lib/types";
 import { useEffect } from "react";
 
-export type Tab = "search" | "feed" | "profile";
+export type Tab = "search" | "feed" | "quiz" | "profile";
 
 export default function Home() {
   const [tab, setTab] = useState<Tab>("search");
@@ -185,6 +186,7 @@ export default function Home() {
             onOpenMeme={(meme) => openMeme(meme, "feed")}
           />
         )}
+        {tab === "quiz" && <MemeQuiz memes={memes} />}
         {tab === "profile" && (
           <ProfileView
             memes={memes}
