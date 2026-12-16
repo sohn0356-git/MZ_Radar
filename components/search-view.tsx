@@ -31,6 +31,9 @@ export function SearchView({
   onSearch: (query: string, selectedMemeId?: string) => void;
   onSuggestMeme: (input: MemeSuggestionInput) => Promise<"local" | "remote">;
 }) {
+  const [updateOpen, setUpdateOpen] = useState(false);
+  const [quizOpen, setQuizOpen] = useState(false);
+  useEffect(() => { if (localStorage.getItem("radar-release") !== "2026-12-17-quiz") setUpdateOpen(true); }, []);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const [showSuggest, setShowSuggest] = useState(false);
@@ -63,7 +66,10 @@ export function SearchView({
 
   return (
     <section>
+      {updateOpen && <aside className="radar-update" role="status"><div><b>NEW · 업데이트 소식</b><p>밈 박사 테스트가 추가됐어요!</p></div><button type="button" onClick={() => {localStorage.setItem("radar-release","2026-12-17-quiz");setUpdateOpen(false);}}>확인</button></aside>}
       {!query && <header className="radar-edition"><span>THE INTERNET, DECODED.</span><h2>요즘 뭐가<br/>유행이지?</h2><p>밈부터 유행어까지, 맥락을 발견하세요.</p><small>{memes.length}개 콘텐츠 · 밈 아카이브</small></header>}
+      {!query && <button className="radar-quiz-banner" type="button" onClick={() => setQuizOpen(true)}><span>MEME IQ · 10문제</span><strong>나도 밈 박사일까? 🧠</strong><small>내 밈력 확인하기 →</small></button>}
+      {quizOpen && <MemeQuiz memes={memes} onClose={() => setQuizOpen(false)} />}
       <div className="search-stage">
         <label className="search-box">
           <Search size={22} />
@@ -257,4 +263,23 @@ function buildSuggestions(memes: Meme[], query: string) {
 
 function normalize(value: string) {
   return value.toLowerCase().replace(/\s+/g, "");
+}
+
+function MemeQuiz({memes,onClose}:{memes:Meme[];onClose:()=>void}) {
+  const [questions] = useState(() => {
+    const shuffle = <T,>(items:T[]) => {const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+    const pool=memes.filter(m=>m.meaning && m.title);
+    return pool.length<4?[]:shuffle(pool).slice(0,10).map(m=>({m,options:shuffle([m,...shuffle(pool.filter(x=>x.title!==m.title)).slice(0,3)])}));
+  });
+  const [index,setIndex]=useState(0);
+  const [answers,setAnswers]=useState<string[]>([]);
+  const [copied,setCopied]=useState(false);
+  const q=questions[index];
+  const done=index>=questions.length;
+  const score=answers.filter((a,i)=>a===questions[i]?.m.id).length;
+  const pct=questions.length?Math.round(score/questions.length*100):0;
+  const rank=pct>=90?"밈 박사":pct>=70?"밈 고인물":pct>=40?"밈 탐험가":"밈 새싹";
+  return <div className="sheet-backdrop" role="dialog" aria-modal="true" aria-label="밈 박사 테스트"><div className="suggest-sheet radar-quiz"><div className="sheet-head"><b>MEME IQ TEST</b><button className="chip" onClick={onClose}>닫기</button></div>
+  {!questions.length?<p>문제를 만들 밈이 부족해요.</p>:done?<><div className="quiz-result"><small>나의 밈력</small><h2>{rank}</h2><strong>{pct}점</strong><p>{questions.length}문제 중 {score}개 정답</p></div><button className="primary-btn" onClick={async()=>{const msg="나의 MZ Radar 밈력: "+rank+" "+pct+"점! "+location.href;try{if(navigator.share){await navigator.share({text:msg});}else{await navigator.clipboard.writeText(msg);setCopied(true);}}catch{setCopied(false);}}}>{copied?"복사 완료":"결과 공유하기"}</button><button className="chip" onClick={()=>{setIndex(0);setAnswers([]);setCopied(false);}}>다시 풀기</button></>:<><progress max={questions.length} value={index+1}/><small>{index+1} / {questions.length}</small><h2>다음 설명에 맞는 밈은?</h2><p>{q.m.meaning}</p>{q.options.map(o=><button key={o.id} className={"quiz-option "+(answers[index]?(o.id===q.m.id?"correct":answers[index]===o.id?"wrong":""):"")} disabled={!!answers[index]} onClick={()=>setAnswers(a=>[...a,o.id])}>{o.title}</button>)}{answers[index]&&<><p>{answers[index]===q.m.id?"정답!":"정답: "+q.m.title}</p><button className="primary-btn" onClick={()=>setIndex(i=>i+1)}>{index+1===questions.length?"결과 보기":"다음 문제"}</button></>}</>}
+  </div></div>;
 }
