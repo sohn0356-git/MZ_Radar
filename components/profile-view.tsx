@@ -6,7 +6,7 @@ import type { Meme } from "@/lib/types";
 import { avatarFor } from "@/components/use-auth";
 import { SafeImage } from "@/components/safe-image";
 
-const collections = ["즐겨찾기", "웃긴 밈", "직장", "친구", "리액션"];
+
 
 export function ProfileView({
   memes,
@@ -48,8 +48,8 @@ export function ProfileView({
     .map((id) => memes.find((meme) => meme.id === id))
     .filter(Boolean) as Meme[];
   const workplaceCount = savedMemes.filter((meme) => meme.categories.includes("Workplace")).length;
-  const memeAge = Math.max(22, Math.min(43, 43 - Math.round(savedMemes.length * 1.3) - Math.round(viewedIds.length * 0.35)));
 
+  if (!user) return <section className="profile-login"><div className="radar-edition"><span>YOUR RADAR</span><h2>나만의<br/>밈 아카이브.</h2><p>로그인하고 저장한 밈과 활동 기록을 확인하세요.</p></div><button className="primary-btn" disabled={!authConfigured} onClick={onSignIn}><LogIn size={18}/> Google로 로그인</button>{!authConfigured&&<p className="muted">현재 로그인 서비스가 연결되지 않았습니다.</p>}</section>;
   return (
     <section>
       <div className="profile-panel profile-hero">
@@ -72,32 +72,18 @@ export function ProfileView({
       <div className="profile-panel">
         <h2>나의 밈 감각</h2>
         <div className="stats-grid">
-          <Stat icon={<Clock size={18} />} value={viewedIds.length || 84} label="이번 주 조회" />
+          <Stat icon={<Clock size={18} />} value={viewedIds.length} label="최근 조회" />
           <Stat icon={<Bookmark size={18} />} value={savedIds.length} label="저장한 밈" />
-          <Stat icon={<History size={18} />} value={workplaceCount || 3} label="직장 밈" />
-          <Stat icon={<Search size={18} />} value={memeAge} label="밈 나이" />
+          <Stat icon={<History size={18} />} value={workplaceCount} label="직장 밈" />
+          <Stat icon={<Search size={18} />} value={searches.length} label="최근 검색" />
         </div>
-        <p className="muted" style={{ marginBottom: 0 }}>
-          {memeAge <= 28 ? "요즘 흐름을 잘 따라가고 있어요." : "최근 밈 몇 개만 따라잡으면 금방 회복됩니다."}
-        </p>
+
       </div>
 
       <div className="profile-panel">
-        <h2>컬렉션</h2>
-        <div className="collection-list">
-          {collections.map((collection, index) => (
-            <div className="collection" key={collection}>
-              <strong>{collection}</strong>
-              <span className="badge">{Math.max(0, savedIds.length - index)}개</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="profile-panel">
-        <h2>저장한 밈</h2>
+        <h2>저장한 밈</h2>{!savedMemes.length&&<p className="muted">아직 저장한 밈이 없습니다.</p>}
         <div className="image-grid">
-          {(savedMemes.length ? savedMemes : memes.slice(0, 4)).map((meme) => (
+          {savedMemes.map((meme) => (
             <button className="image-grid-item" key={meme.id} type="button" onClick={() => onOpenMeme(meme)}>
               <SafeImage src={meme.thumbnailUrl} label={meme.title} />
               <span>{meme.title}</span>
@@ -127,9 +113,9 @@ export function ProfileView({
       </div>
 
       <div className="profile-panel">
-        <h2>최근 본 밈</h2>
+        <h2>최근 본 밈</h2>{!viewedMemes.length&&<p className="muted">아직 조회 기록이 없습니다.</p>}
         <div className="badge-row">
-          {(viewedMemes.length ? viewedMemes : memes.slice(4, 10)).map((meme) => (
+          {viewedMemes.map((meme) => (
             <button className="chip" type="button" key={meme.id} onClick={() => onOpenMeme(meme)}>
               {meme.title}
             </button>
@@ -138,9 +124,9 @@ export function ProfileView({
       </div>
 
       <div className="profile-panel">
-        <h2>검색 기록</h2>
+        <h2>검색 기록</h2>{!searches.length&&<p className="muted">아직 검색 기록이 없습니다.</p>}
         <div className="badge-row">
-          {(searches.length ? searches : ["중꺾마", "킹받네 뜻", "cat looking confused meme"]).map((item) => (
+          {searches.map((item) => (
             <span className="badge" key={item}>{item}</span>
           ))}
         </div>
