@@ -1,11 +1,10 @@
 "use client";
 
-import { Bookmark, ChevronDown, ChevronUp, Share2 } from "lucide-react";
+import { Bookmark, ExternalLink, Share2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { FeedItem, Meme } from "@/lib/types";
 import { SafeImage } from "@/components/safe-image";
 import { YoutubeFeedPlayer } from "@/components/youtube-feed-player";
-import { labelForTrend } from "@/lib/labels";
 
 export function FeedView({
   items,
@@ -43,7 +42,7 @@ export function FeedView({
 
   return (
     <section className="feed-shell">
-      <div className="shorts-heading" style={{display:"flex",gap:8,justifyContent:"center",pointerEvents:"auto"}}>{(["kr","global"] as const).map(r=><button key={r} type="button" aria-pressed={region===r} onClick={()=>changeRegion(r)} style={{border:0,borderRadius:24,padding:"8px 16px",background:region===r?"#d9ff73":"#211b40",color:region===r?"#211b40":"white",fontWeight:700}}>{r==="kr"?"국내 밈":"해외 밈"}</button>)}</div>
+      <div className="shorts-heading">{(["kr","global"] as const).map(r=><button key={r} type="button" aria-pressed={region===r} onClick={()=>changeRegion(r)}>{r==="kr"?"국내 밈":"해외 밈"}</button>)}</div>
       {!visibleItems.length && (
         <div className="feed-empty">
           <strong>연결된 영상이 아직 없어요</strong>
@@ -65,9 +64,6 @@ export function FeedView({
               item={item}
               meme={meme}
               active={index === activeIndex && pageVisible}
-              canGoUp={index > 0}
-              canGoDown={index < visibleItems.length - 1}
-              onStep={go}
               saved={savedIds.includes(meme.id)}
               onToggleSave={() => onToggleSave(meme.id)}
               onOpen={() => onOpenMeme(meme)}
@@ -83,9 +79,6 @@ function FeedCard({
   item,
   meme,
   active,
-  canGoUp,
-  canGoDown,
-  onStep,
   saved,
   onToggleSave,
   onOpen
@@ -93,9 +86,6 @@ function FeedCard({
   item: FeedItem;
   meme: Meme;
   active: boolean;
-  canGoUp: boolean;
-  canGoDown: boolean;
-  onStep: (change: number) => void;
   saved: boolean;
   onToggleSave: () => void;
   onOpen: () => void;
@@ -119,27 +109,25 @@ function FeedCard({
           <SafeImage src={item.thumbnailUrl || meme.thumbnailUrl} label={meme.title} loading="lazy" />
         )}
       </div>
-      <div className="feed-info">
-        <span className="badge hot">{social?.platform || (videoId?"YouTube":labelForTrend(item.trendStatus))}</span>
-        <h2>{meme.title}</h2>
-        <p>{item.shortCaption || meme.shortDescription}</p>{(videoId||social)&&<a className="feed-source-link" href={item.sourceUrl} target="_blank" rel="noreferrer">영상 링크 열기 ↗</a>}
-        <button className="primary-btn" type="button" onClick={onOpen}>
-          자세히 보기
+      <div className="shorts-meta">
+        <h2 className="shorts-title">
+          <button type="button" onClick={onOpen} title={meme.title} aria-label={meme.title + " 자세히 보기"}>{meme.title}</button>
+        </h2>
+        {(videoId || social) && (
+          <a className="shorts-action" href={item.sourceUrl} target="_blank" rel="noreferrer" aria-label="원본 영상 열기" title="원본 영상 열기">
+            <ExternalLink size={17} aria-hidden="true" />
+          </a>
+        )}
+        <button className="shorts-action" type="button" onClick={onToggleSave} aria-label={saved ? "저장 취소" : "저장"} aria-pressed={saved}>
+          <Bookmark size={17} fill={saved ? "currentColor" : "none"} aria-hidden="true" />
         </button>
-      </div>
-      <div className="feed-actions">
-        {canGoUp && <button className="icon-btn" type="button" aria-label="이전 영상" onClick={() => onStep(-1)}><ChevronUp size={24} /></button>}
-        {canGoDown && <button className="icon-btn" type="button" aria-label="다음 영상" onClick={() => onStep(1)}><ChevronDown size={24} /></button>}
-        <button className="icon-btn" type="button" onClick={onToggleSave} aria-label={saved ? "저장 취소" : "저장"}>
-          <Bookmark size={26} fill={saved ? "currentColor" : "none"} /><small>저장</small>
-        </button>
-        <button
-          className="icon-btn"
-          type="button"
-          aria-label="공유"
-          onClick={async () => {try {if(navigator.share) await navigator.share({title:meme.title,text:meme.shortDescription,url:item.sourceUrl});else await navigator.clipboard.writeText(item.sourceUrl);}catch{}}}
-        >
-          <Share2 size={26} /><small>공유</small>
+        <button className="shorts-action" type="button" aria-label="공유" onClick={async () => {
+          try {
+            if (navigator.share) await navigator.share({title:meme.title,url:item.sourceUrl});
+            else await navigator.clipboard.writeText(item.sourceUrl);
+          } catch { /* Share was dismissed or unavailable. */ }
+        }}>
+          <Share2 size={17} aria-hidden="true" />
         </button>
       </div>
     </article>
