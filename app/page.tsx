@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import { MemeQuiz } from "@/components/meme-quiz";
 import { BottomNav } from "@/components/bottom-nav";
 import { FeedView } from "@/components/feed-view";
-import { InstallPrompt } from "@/components/install-prompt";
 import { Onboarding } from "@/components/onboarding";
 import { ProfileView } from "@/components/profile-view";
 import { SearchView } from "@/components/search-view";
@@ -149,7 +148,6 @@ export default function Home() {
             <p className="eyebrow">Meme Radar</p>
             <h1>Meme Radar</h1>
           </div>
-          <InstallPrompt />
         </div>
         {!isUsingMockData && !auth.configured && (
           <section className="detail-section">
