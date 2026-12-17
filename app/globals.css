@@ -1464,7 +1464,7 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid var(--brand);
 .shorts-mode .shorts-heading{inset-inline:0;top:env(safe-area-inset-top,0px);height:42px;display:flex;gap:6px;justify-content:center;pointer-events:none}
 .shorts-heading button{pointer-events:auto;border:0;border-radius:16px;padding:5px 12px;background:#1d1a27;color:#fff;font-size:12px;font-weight:700}
 .shorts-heading button[aria-pressed="true"]{background:#d9ff73;color:#211b40}
-.shorts-mode .feed-card{--shorts-footer:calc(70px + env(safe-area-inset-bottom,0px));--shorts-top:calc(43px + env(safe-area-inset-top,0px))}
+.shorts-mode .feed-card{--shorts-footer:calc(84px + env(safe-area-inset-bottom,0px));--shorts-top:calc(43px + env(safe-area-inset-top,0px))}
 .shorts-mode .shorts-media{position:absolute;inset:var(--shorts-top) 14px calc(var(--shorts-footer) + 40px);overflow:hidden;background:#000;border-radius:8px}
 .shorts-mode .shorts-player-host{position:absolute;inset:0}
 .shorts-mode .shorts-native-frame{display:block;width:100%;height:100%;border:0}
