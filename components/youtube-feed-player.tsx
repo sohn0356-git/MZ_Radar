@@ -6,6 +6,9 @@ type Player = {
   destroy(): void;
   mute(): void;
   playVideo(): void;
+  getCurrentTime(): number;
+  getDuration(): number;
+  getPlayerState(): number;
 };
 type PlayerEvent = { target: Player; data?: number };
 type YoutubeAPI = {
@@ -46,7 +49,8 @@ function loadAPI() {
   return apiPromise;
 }
 
-export function YoutubeFeedPlayer({ videoId, title, start, onPlayed }: { videoId: string; title: string; start: number; onPlayed?: () => void }) {
+export function YoutubeFeedPlayer({ videoId, title, start, onPlayed, onWatch }: { videoId: string; title: string; start: number; onPlayed?: () => void; onWatch?: (seconds:number,duration:number)=>void }) {
+  const watchRef=useRef(onWatch);watchRef.current=onWatch;
   const playedRef=useRef(onPlayed);
   playedRef.current=onPlayed;
   const host = useRef<HTMLDivElement>(null);
@@ -57,6 +61,8 @@ export function YoutubeFeedPlayer({ videoId, title, start, onPlayed }: { videoId
     let alive = true;
     let counted=false;
     let player: Player | undefined;
+    let previous:number|null=null, watched=0, duration=0;
+    const timer=window.setInterval(()=>{try{if(!player||document.hidden||player.getPlayerState()!==1){previous=null;return;}const current=player.getCurrentTime();duration=player.getDuration();if(previous!==null){const delta=current-previous;if(delta>0&&delta<=2.5)watched+=delta;}previous=current;}catch{previous=null;}},1000);
     const frame = document.createElement("iframe");
     frame.className = "shorts-native-frame";
     frame.title = title;
@@ -121,6 +127,8 @@ export function YoutubeFeedPlayer({ videoId, title, start, onPlayed }: { videoId
     });
     return () => {
       alive = false;
+      window.clearInterval(timer);
+      if(counted&&duration>0)watchRef.current?.(Math.min(watched,duration),duration);
       window.clearTimeout(watchdog);
       try { player?.destroy(); } finally { frame.remove(); }
     };
