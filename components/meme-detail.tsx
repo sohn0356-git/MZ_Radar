@@ -4,7 +4,7 @@ import { ArrowLeft, Bookmark, ExternalLink, Play, Share2 } from "lucide-react";
 import type { Meme } from "@/lib/types";
 import { MemeCard } from "@/components/meme-card";
 import { SafeImage } from "@/components/safe-image";
-import { reportUrl } from "@/lib/media-policy";
+import { officialUrl, reportUrl } from "@/lib/media-policy";
 import { useState } from "react";
 
 export function MemeDetail({
@@ -29,7 +29,7 @@ export function MemeDetail({
   const related = meme.relatedMemeIds
     .map((id) => memes.find((candidate) => candidate.id === id))
     .filter(Boolean) as Meme[];
-  const primarySource = meme.sources.find((source) => source.isOriginal && source.youtubeVideoId) || meme.sources.find(source => source.youtubeVideoId) || meme.sources[0];
+  const primarySource = meme.sources.find((source) => source.isOriginal && source.youtubeVideoId) || meme.sources.find(source => source.youtubeVideoId) || meme.sources.find(source => officialUrl(source.sourceUrl));
   const primaryFeedItem = meme.feedItems[0];
   const heroImage = primaryFeedItem?.thumbnailUrl || meme.thumbnailUrl;
   const youtubeUrl = primarySource?.youtubeVideoId
@@ -49,6 +49,7 @@ export function MemeDetail({
       {!!Object.keys(meme.intensity).length&&<Section title="표현 강도">{Object.entries(meme.intensity).map(([label,value])=><div className="meter-row" key={label}><span>{label}</span><progress max={100} value={value}/><b>{value}%</b></div>)}</Section>}
       {!!Object.keys(meme.usageContext).length&&<Section title="사용 상황">{Object.entries(meme.usageContext).map(([place,guidance])=><div className="context-item" key={place}><b>{place}</b><span>{guidance}</span></div>)}</Section>}
       {!!meme.timeline.length&&<Section title="밈의 흐름">{meme.timeline.map((item,i)=><div className="timeline-item" key={i}><b>{item.date}</b><p>{item.event}</p></div>)}</Section>}
+      <Section title="영상 링크">{primarySource ? <a className="editorial-source" href={primarySource.sourceUrl} target="_blank" rel="noreferrer"><div><small>영상 링크 열기</small><strong>{primarySource.title || "플랫폼에서 보기"}</strong></div><ExternalLink size={18}/></a> : <p>아직 확인된 영상 링크가 없어요. 아래 출처는 밈 설명을 위한 참고자료예요.</p>}</Section>
       {!!meme.sources.length&&<Section title="출처">{meme.sources.filter(source=>source.sourceUrl.startsWith("https://")).map((source,i)=><a className="editorial-source" href={source.sourceUrl} key={i} target="_blank" rel="noreferrer"><div><small>{sourceTypeLabel(source.sourceType)} · {source.copyrightReviewed?"권리 검토됨":"권리 미확인 · 참고 링크"}</small><strong>{source.title||"원본 링크"}</strong>{source.copyrightOwner&&<small>{source.copyrightOwner}</small>}</div><ExternalLink size={18}/></a>)}</Section>}
       <Section title="저작권 안내"><p>권리와 출처가 확인된 미디어만 표시합니다. 권리 침해가 의심되면 검토를 요청해 주세요.</p><a className="editorial-source" href={reportUrl(meme)} target="_blank" rel="noreferrer">저작권 검토 요청 (공개 GitHub 이슈)<ExternalLink size={18}/></a></Section>
       {!!related.length&&<Section title="함께 보면 좋은 밈"><div className="result-grid">{related.map(item=><MemeCard key={item.id} meme={item} saved={savedIds.includes(item.id)} onOpen={onOpenMeme} onToggleSave={onToggleSave}/>)}</div></Section>}

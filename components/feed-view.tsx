@@ -42,8 +42,8 @@ export function FeedView({
       <div className="shorts-heading" style={{display:"flex",gap:8,justifyContent:"center",pointerEvents:"auto"}}>{(["kr","global"] as const).map(r=><button key={r} type="button" aria-pressed={region===r} onClick={()=>changeRegion(r)} style={{border:0,borderRadius:24,padding:"8px 16px",background:region===r?"#d9ff73":"#211b40",color:region===r?"#211b40":"white",fontWeight:700}}>{r==="kr"?"국내 밈":"해외 밈"}</button>)}</div>
       {!visibleItems.length && (
         <div className="feed-empty">
-          <strong>검증된 피드 미디어가 아직 없습니다</strong>
-          <p>정확한 이미지나 영상 출처가 확인된 밈만 피드에 표시합니다.</p>
+          <strong>연결된 영상이 아직 없어요</strong>
+          <p>직접 열 수 있는 영상 링크가 있는 밈만 여기에 표시해요.</p>
         </div>
       )}
       {visibleItems.length > 0 && (
@@ -112,7 +112,7 @@ function FeedCard({
       <div className="feed-info">
         <span className="badge hot">{social?.platform || (videoId?"YouTube":labelForTrend(item.trendStatus))}</span>
         <h2>{meme.title}</h2>
-        <p>{item.shortCaption || meme.shortDescription}</p>{(videoId||social)&&<a className="feed-source-link" href={videoId?"https://www.youtube.com/watch?v="+videoId:social?.url} target="_blank" rel="noreferrer">원본 영상 열기 ↗</a>}
+        <p>{item.shortCaption || meme.shortDescription}</p>{(videoId||social)&&<a className="feed-source-link" href={item.sourceUrl} target="_blank" rel="noreferrer">영상 링크 열기 ↗</a>}
         <button className="primary-btn" type="button" onClick={onOpen}>
           자세히 보기
         </button>
@@ -125,7 +125,7 @@ function FeedCard({
           className="icon-btn"
           type="button"
           aria-label="공유"
-          onClick={async () => {try {if(navigator.share) await navigator.share({title:meme.title,text:meme.shortDescription,url:location.href});else await navigator.clipboard.writeText(location.href);}catch{}}}
+          onClick={async () => {try {if(navigator.share) await navigator.share({title:meme.title,text:meme.shortDescription,url:item.sourceUrl});else await navigator.clipboard.writeText(item.sourceUrl);}catch{}}}
         >
           <Share2 size={26} /><small>공유</small>
         </button>
