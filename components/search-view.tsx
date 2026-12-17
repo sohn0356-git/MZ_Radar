@@ -22,8 +22,7 @@ export function SearchView({
   onCloseDetail,
   savedIds,
   onToggleSave,
-  onSearch,
-  onSuggestMeme
+  onSearch
 }: {
   memes: Meme[];
   region: MemeRegion;
@@ -35,11 +34,9 @@ export function SearchView({
   savedIds: string[];
   onToggleSave: (id: string) => void;
   onSearch: (query: string, selectedMemeId?: string) => void;
-  onSuggestMeme: (input: MemeSuggestionInput) => Promise<"local" | "remote">;
 }) {
   const [query, setQuery] = useState("");
-  const [showSuggest, setShowSuggest] = useState(false);
-  const [suggestionStatus, setSuggestionStatus] = useState("");
+
 
   const regionalMemes = useMemo(() => memes.filter(meme => memeRegion(meme) === region), [memes, region]);
   const results = useMemo(() => searchMemes(regionalMemes.filter(m => !query.trim() || [m.title,m.meaning,m.shortDescription,...m.aliases,...m.categories].some(v=>normalize(v||"").includes(normalize(query)))), query, "All"), [regionalMemes, query]);
@@ -107,7 +104,6 @@ export function SearchView({
         )}
       </div>
 
-      <button className="add-meme-btn" type="button" onClick={() => setShowSuggest(true)}>＋ 새로운 밈 제안하기</button>
       {loading && <p className="muted">밈 데이터를 불러오는 중입니다...</p>}
       {!loading && !results.length && <p className="muted">맞는 밈을 찾지 못했습니다.</p>}
       <div className="result-grid">
@@ -121,22 +117,12 @@ export function SearchView({
           />
         ))}
       </div>
-      {showSuggest && (
-        <SuggestMemeSheet
-          onClose={() => setShowSuggest(false)}
-          onSubmit={async (input) => {
-            const result = await onSuggestMeme(input);
-            setSuggestionStatus(result === "remote" ? "제안이 검토 대기열에 등록됐습니다." : "Supabase가 준비되기 전까지 이 기기에 임시 저장했습니다.");
-            setShowSuggest(false);
-          }}
-        />
-      )}
-      {suggestionStatus && <p className="toast-message">{suggestionStatus}</p>}
+
     </section>
   );
 }
 
-function SuggestMemeSheet({
+export function SuggestMemeSheet({
   onClose,
   onSubmit
 }: {
