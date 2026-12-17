@@ -38,6 +38,10 @@ jobs:
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
           NEXT_PUBLIC_USE_SUPABASE: ${{ secrets.NEXT_PUBLIC_USE_SUPABASE }}
 
+      - name: Stamp deployed application version
+        run: |
+          sed -i "s/mz-radar-shell-v9/mz-radar-shell-${GITHUB_SHA}/" out/sw.js
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
