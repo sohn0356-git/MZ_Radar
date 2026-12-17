@@ -23,6 +23,12 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin || !url.pathname.startsWith(withScope("/"))) return;
 
+  // The update probe and release metadata must never use the offline shell.
+  if (url.pathname === withScope("/release.json") || (request.mode !== "navigate" && url.searchParams.has("_radar_update"))) {
+    event.respondWith(fetch(request, { cache: "no-store" }));
+    return;
+  }
+
   if (request.mode === "navigate") {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);

@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Meme Radar",
   description: "요즘 모두가 말하는 밈을 놓치지 마세요.",
   applicationName: "Meme Radar",
+  ...(process.env.NEXT_PUBLIC_APP_VERSION ? { other: { "radar-release": process.env.NEXT_PUBLIC_APP_VERSION } } : {}),
   manifest: `${basePath}/manifest.webmanifest`,
   appleWebApp: {
     capable: true,

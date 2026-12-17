@@ -34,13 +34,13 @@ jobs:
         run: node scripts/generate-icons.mjs && npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /MZ_Radar
+          NEXT_PUBLIC_APP_VERSION: ${{ github.sha }}
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
           NEXT_PUBLIC_USE_SUPABASE: ${{ secrets.NEXT_PUBLIC_USE_SUPABASE }}
 
       - name: Stamp deployed application version
-        run: |
-          sed -i "s/mz-radar-shell-v9/mz-radar-shell-${GITHUB_SHA}/" out/sw.js
+        run: node scripts/stamp-release.mjs "$GITHUB_SHA"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
