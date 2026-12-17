@@ -1,9 +1,10 @@
 "use client";
 
-import { Bookmark, Share2, Volume2, VolumeX } from "lucide-react";
+import { Bookmark, ChevronDown, ChevronUp, Share2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { FeedItem, Meme } from "@/lib/types";
 import { SafeImage } from "@/components/safe-image";
+import { YoutubeFeedPlayer } from "@/components/youtube-feed-player";
 import { labelForTrend } from "@/lib/labels";
 
 export function FeedView({
@@ -18,7 +19,7 @@ export function FeedView({
   onOpenMeme: (meme: Meme) => void;
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [muted, setMuted] = useState(true);
+  const [pageVisible, setPageVisible] = useState(true);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   const [region,setRegion]=useState<"kr"|"global">("kr");
@@ -27,15 +28,18 @@ export function FeedView({
 
 
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-    const onScroll = () => {
-      const height = container.clientHeight || 1;
-      setActiveIndex(Math.round(container.scrollTop / height));
-    };
-    container.addEventListener("scroll", onScroll, { passive: true });
-    return () => container.removeEventListener("scroll", onScroll);
-  }, [visibleItems.length]);
+    const sync = () => setPageVisible(document.visibilityState === "visible");
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => document.removeEventListener("visibilitychange", sync);
+  }, []);
+
+  function go(delta: number) {
+    const list = containerRef.current;
+    if (!list) return;
+    const index = Math.min(visibleItems.length - 1, Math.max(0, activeIndex + delta));
+    list.scrollTo({top: index * list.clientHeight, behavior: "smooth"});
+  }
 
   return (
     <section className="feed-shell">
@@ -47,16 +51,24 @@ export function FeedView({
         </div>
       )}
       {visibleItems.length > 0 && (
-        <div className="feed-list" ref={containerRef}>
+        <div className="feed-list" ref={containerRef} tabIndex={0} aria-label="숏폼 피드" onScroll={(event) => {
+          const list = event.currentTarget;
+          if (list.clientHeight) setActiveIndex(Math.round(list.scrollTop / list.clientHeight));
+        }} onKeyDown={(event) => {
+          if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault(); go(event.key === "ArrowDown" ? 1 : -1);
+          }
+        }}>
           {visibleItems.map(({ item, meme }, index) => (
             <FeedCard
               key={`${item.id}-${index}`}
               item={item}
               meme={meme}
-              active={index === activeIndex}
-              muted={muted}
+              active={index === activeIndex && pageVisible}
+              canGoUp={index > 0}
+              canGoDown={index < visibleItems.length - 1}
+              onStep={go}
               saved={savedIds.includes(meme.id)}
-              onToggleMute={() => setMuted((current) => !current)}
               onToggleSave={() => onToggleSave(meme.id)}
               onOpen={() => onOpenMeme(meme)}
             />
@@ -71,44 +83,42 @@ function FeedCard({
   item,
   meme,
   active,
-  muted,
+  canGoUp,
+  canGoDown,
+  onStep,
   saved,
-  onToggleMute,
   onToggleSave,
   onOpen
 }: {
   item: FeedItem;
   meme: Meme;
   active: boolean;
-  muted: boolean;
+  canGoUp: boolean;
+  canGoDown: boolean;
+  onStep: (change: number) => void;
   saved: boolean;
-  onToggleMute: () => void;
   onToggleSave: () => void;
   onOpen: () => void;
 }) {
   const videoId = [item.youtubeVideoId, youtubeId(item.mediaUrl), youtubeId(item.sourceUrl)].find(v=>v&&/^[\w-]{11}$/.test(v));
   const social = [item.mediaUrl,item.sourceUrl].map(socialEmbed).find(Boolean);
-  const embedSrc = videoId
-    ? `https://www.youtube.com/embed/${videoId}?autoplay=1&loop=1&playlist=${videoId}&mute=${muted ? 1 : 0}&playsinline=1&controls=1&rel=0${item.youtubeTimestamp ? `&start=${timestampToSeconds(item.youtubeTimestamp)}` : ""}`
-    : social?.embed || "";
+  const embedSrc = social?.embed || "";
 
   return (
-    <article className="feed-card">
-      {active && embedSrc ? (
-        <iframe
-          className="feed-video"
-          src={embedSrc}
-          title={meme.title}
-          allow="autoplay; encrypted-media; picture-in-picture"
-          referrerPolicy="strict-origin-when-cross-origin"
-          allowFullScreen
-        />
-      ) : (
-        <SafeImage src={item.thumbnailUrl} label={meme.title} loading={active ? "eager" : "lazy"} />
-      )}
-      {!social && <button className="sound-chip" type="button" onClick={onToggleMute}>
-        {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
-      </button>}
+    <article className="feed-card" data-active={active}>
+      <div className="shorts-media">
+        {active && videoId ? (
+          <YoutubeFeedPlayer key={videoId} videoId={videoId} title={meme.title} start={item.youtubeTimestamp ? timestampToSeconds(item.youtubeTimestamp) : 0} />
+        ) : active && embedSrc ? (
+          <div className="shorts-player-host">
+            <iframe className="shorts-native-frame" src={embedSrc} title={meme.title}
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+          </div>
+        ) : (
+          <SafeImage src={item.thumbnailUrl || meme.thumbnailUrl} label={meme.title} loading="lazy" />
+        )}
+      </div>
       <div className="feed-info">
         <span className="badge hot">{social?.platform || (videoId?"YouTube":labelForTrend(item.trendStatus))}</span>
         <h2>{meme.title}</h2>
@@ -118,6 +128,8 @@ function FeedCard({
         </button>
       </div>
       <div className="feed-actions">
+        {canGoUp && <button className="icon-btn" type="button" aria-label="이전 영상" onClick={() => onStep(-1)}><ChevronUp size={24} /></button>}
+        {canGoDown && <button className="icon-btn" type="button" aria-label="다음 영상" onClick={() => onStep(1)}><ChevronDown size={24} /></button>}
         <button className="icon-btn" type="button" onClick={onToggleSave} aria-label={saved ? "저장 취소" : "저장"}>
           <Bookmark size={26} fill={saved ? "currentColor" : "none"} /><small>저장</small>
         </button>
