@@ -84,10 +84,9 @@ function FeedCard({
   onOpen: () => void;
 }) {
   const videoId = [item.youtubeVideoId, youtubeId(item.mediaUrl), youtubeId(item.sourceUrl)].find(v=>v&&/^[\w-]{11}$/.test(v));
-  const directVideo = [item.mediaUrl,item.sourceUrl].find(v=>/^https:\/\//i.test(v)&&/\.(mp4|webm|ogg)(?:[?#]|$)/i.test(v));
   const social = [item.mediaUrl,item.sourceUrl].map(socialEmbed).find(Boolean);
   const embedSrc = videoId
-    ? `https://www.youtube.com/embed/${videoId}?autoplay=1&loop=1&playlist=${videoId}&mute=${muted ? 1 : 0}&playsinline=1&controls=0&rel=0${item.youtubeTimestamp ? `&start=${timestampToSeconds(item.youtubeTimestamp)}` : ""}`
+    ? `https://www.youtube.com/embed/${videoId}?autoplay=1&loop=1&playlist=${videoId}&mute=${muted ? 1 : 0}&playsinline=1&controls=1&rel=0${item.youtubeTimestamp ? `&start=${timestampToSeconds(item.youtubeTimestamp)}` : ""}`
     : social?.embed || "";
 
   return (
@@ -101,8 +100,6 @@ function FeedCard({
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
         />
-      ) : active && directVideo ? (
-        <video className="feed-video direct-video" src={directVideo} autoPlay muted={muted} playsInline loop controls preload="metadata" />
       ) : (
         <SafeImage src={item.thumbnailUrl} label={meme.title} loading={active ? "eager" : "lazy"} />
       )}
@@ -112,7 +109,7 @@ function FeedCard({
       <div className="feed-info">
         <span className="badge hot">{social?.platform || (videoId?"YouTube":labelForTrend(item.trendStatus))}</span>
         <h2>{meme.title}</h2>
-        <p>{item.shortCaption || meme.shortDescription}</p>{(videoId||directVideo||social)&&<a className="feed-source-link" href={videoId?"https://www.youtube.com/watch?v="+videoId:directVideo||social?.url} target="_blank" rel="noreferrer">원본 영상 열기 ↗</a>}
+        <p>{item.shortCaption || meme.shortDescription}</p>{(videoId||social)&&<a className="feed-source-link" href={videoId?"https://www.youtube.com/watch?v="+videoId:social?.url} target="_blank" rel="noreferrer">원본 영상 열기 ↗</a>}
         <button className="primary-btn" type="button" onClick={onOpen}>
           자세히 보기
         </button>
