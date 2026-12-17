@@ -1,6 +1,6 @@
 "use client";
 
-import { Search, SlidersHorizontal } from "lucide-react";
+import { Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { searchMemes } from "@/lib/meme-service";
 import type { Meme } from "@/lib/types";
@@ -8,7 +8,7 @@ import type { MemeSuggestionInput } from "@/lib/types";
 import { MemeCard } from "@/components/meme-card";
 import { MemeDetail } from "@/components/meme-detail";
 import { SafeImage } from "@/components/safe-image";
-import { labelForCategory, labelForTrend } from "@/lib/labels";
+import { labelForTrend } from "@/lib/labels";
 
 export function SearchView({
   memes,
@@ -32,15 +32,10 @@ export function SearchView({
   onSuggestMeme: (input: MemeSuggestionInput) => Promise<"local" | "remote">;
 }) {
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("All");
   const [showSuggest, setShowSuggest] = useState(false);
   const [suggestionStatus, setSuggestionStatus] = useState("");
 
-  const categories = useMemo(
-    () => Array.from(new Set(memes.flatMap((meme) => meme.categories))).sort(),
-    [memes]
-  );
-  const results = useMemo(() => searchMemes(memes.filter(m => !query.trim() || [m.title,m.meaning,m.shortDescription,...m.aliases,...m.categories].some(v=>normalize(v||"").includes(normalize(query)))), query, category), [memes, query, category]);
+  const results = useMemo(() => searchMemes(memes.filter(m => !query.trim() || [m.title,m.meaning,m.shortDescription,...m.aliases,...m.categories].some(v=>normalize(v||"").includes(normalize(query)))), query, "All"), [memes, query]);
   const suggestions = useMemo(() => buildSuggestions(memes, query).slice(0, 8), [memes, query]);
 
   useEffect(() => {
@@ -72,7 +67,6 @@ export function SearchView({
             placeholder="밈 이름, 사람, 상황을 검색"
             autoComplete="off"
           />
-          <SlidersHorizontal size={20} />
         </label>
         {query.trim() && suggestions.length > 0 && (
           <div className="suggestions-panel">
@@ -98,25 +92,7 @@ export function SearchView({
         )}
       </div>
 
-      <div className="chips" aria-label="Search filters">
-        {["All", ...categories].map((item) => (
-          <button
-            key={item}
-            className={`chip ${category === item ? "active" : ""}`}
-            type="button"
-            onClick={() => setCategory(item)}
-          >
-            {item === "All" ? "전체" : labelForCategory(item)}
-          </button>
-        ))}
-      </div>
-
-      <h2 className="section-title">{query ? "검색 결과" : "밈 탐색"}</h2>
-      {!query && (
-        <button className="add-meme-btn" type="button" onClick={() => setShowSuggest(true)}>
-          새 밈 제안하기
-        </button>
-      )}
+      <button className="add-meme-btn" type="button" onClick={() => setShowSuggest(true)}>＋ 새로운 밈 제안하기</button>
       {loading && <p className="muted">밈 데이터를 불러오는 중입니다...</p>}
       {!loading && !results.length && <p className="muted">맞는 밈을 찾지 못했습니다.</p>}
       <div className="result-grid">
