@@ -10,12 +10,14 @@ export function FeedView({
   items,
   savedIds,
   onToggleSave,
-  onOpenMeme
+  onOpenMeme,
+  onPlayed
 }: {
   items: { item: FeedItem; meme: Meme }[];
   savedIds: string[];
   onToggleSave: (id: string) => void;
   onOpenMeme: (meme: Meme) => void;
+  onPlayed: (id:string)=>void;
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [pageVisible, setPageVisible] = useState(true);
@@ -61,7 +63,8 @@ export function FeedView({
               active={index === activeIndex && pageVisible}
               saved={savedIds.includes(meme.id)}
               onToggleSave={() => onToggleSave(meme.id)}
-              onOpen={() => onOpenMeme(meme)}
+              onPlayed={()=>onPlayed(meme.id)}
+              onOpen={()=> => onOpenMeme(meme)}
             />
           ))}
         </div>
@@ -76,7 +79,8 @@ function FeedCard({
   active,
   saved,
   onToggleSave,
-  onOpen
+  onOpen,
+  onPlayed
 }: {
   item: FeedItem;
   meme: Meme;
@@ -84,6 +88,7 @@ function FeedCard({
   saved: boolean;
   onToggleSave: () => void;
   onOpen: () => void;
+  onPlayed:()=>void;
 }) {
   const videoId = [item.youtubeVideoId, youtubeId(item.mediaUrl), youtubeId(item.sourceUrl)].find(v=>v&&/^[\w-]{11}$/.test(v));
   const social = [item.mediaUrl,item.sourceUrl].map(socialEmbed).find(Boolean);
@@ -93,7 +98,7 @@ function FeedCard({
     <article className="feed-card" data-active={active}>
       <div className="shorts-media">
         {active && videoId ? (
-          <YoutubeFeedPlayer key={videoId} videoId={videoId} title={meme.title} start={item.youtubeTimestamp ? timestampToSeconds(item.youtubeTimestamp) : 0} />
+          <YoutubeFeedPlayer key={videoId} videoId={videoId} title={meme.title} onPlayed={onPlayed} start={item.youtubeTimestamp ? timestampToSeconds(item.youtubeTimestamp) : 0} />
         ) : active && embedSrc ? (
           <div className="shorts-player-host">
             <iframe className="shorts-native-frame" src={embedSrc} title={meme.title}
