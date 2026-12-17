@@ -1,8 +1,7 @@
 "use client";
 
-import { Bookmark, TrendingUp } from "lucide-react";
+import { Bookmark } from "lucide-react";
 import { SafeImage } from "@/components/safe-image";
-import { labelForTrend } from "@/lib/labels";
 import type { Meme } from "@/lib/types";
 
 export function MemeCard({
@@ -17,9 +16,9 @@ export function MemeCard({
   onToggleSave: (id: string) => void;
 }) {
   return (
-    <article className="meme-card" onClick={() => onOpen(meme)} role="button" tabIndex={0}>
+    <article className="meme-card" onClick={() => onOpen(meme)} onKeyDown={e=>{if(e.target===e.currentTarget&&(e.key==="Enter"||e.key===" ")){e.preventDefault();onOpen(meme);}}} role="button" tabIndex={0}>
       <div className="thumb">
-        <SafeImage src={meme.thumbnailUrl} label={meme.title} />
+        <SafeImage src={meme.thumbnailUrl?.endsWith("icon.svg")?undefined:meme.thumbnailUrl} label={meme.title} />
       </div>
       <div className="card-copy">
         <div className="card-head">
@@ -37,15 +36,8 @@ export function MemeCard({
             <Bookmark size={18} fill={saved ? "currentColor" : "none"} />
           </button>
         </div>
-        <p>{meme.shortDescription}</p>
-        <div className="badge-row">
-          <span className="badge hot">
-            <TrendingUp size={13} />
-            {labelForTrend(meme.trendStatus)}
-          </span>
-          <span className="badge">지수 {meme.trendScore}</span>
-          <span className="badge">{meme.trendChange24h > 0 ? "+" : ""}{meme.trendChange24h}%</span>
-        </div>
+        
+
       </div>
     </article>
   );
