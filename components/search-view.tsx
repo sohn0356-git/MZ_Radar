@@ -31,8 +31,6 @@ export function SearchView({
   onSearch: (query: string, selectedMemeId?: string) => void;
   onSuggestMeme: (input: MemeSuggestionInput) => Promise<"local" | "remote">;
 }) {
-  const [updateOpen, setUpdateOpen] = useState(false);
-  useEffect(() => { if (localStorage.getItem("radar-release") !== "2026-12-17-gallery") setUpdateOpen(true); }, []);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const [showSuggest, setShowSuggest] = useState(false);
@@ -65,7 +63,6 @@ export function SearchView({
 
   return (
     <section className="gallery-page">
-      {updateOpen && <aside className="radar-update" role="status"><div><b>NEW · 업데이트 소식</b><p>썸네일 중심의 밈 탐색 화면이 추가됐어요!</p></div><button type="button" onClick={() => {localStorage.setItem("radar-release","2026-12-17-gallery");setUpdateOpen(false);}}>확인</button></aside>}
       <div className="search-stage">
         <label className="search-box">
           <Search size={22} />
