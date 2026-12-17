@@ -46,13 +46,16 @@ function loadAPI() {
   return apiPromise;
 }
 
-export function YoutubeFeedPlayer({ videoId, title, start }: { videoId: string; title: string; start: number }) {
+export function YoutubeFeedPlayer({ videoId, title, start, onPlayed }: { videoId: string; title: string; start: number; onPlayed?: () => void }) {
+  const playedRef=useRef(onPlayed);
+  playedRef.current=onPlayed;
   const host = useRef<HTMLDivElement>(null);
   const [note, setNote] = useState("");
   useEffect(() => {
     const container = host.current;
     if (!container) return;
     let alive = true;
+    let counted=false;
     let player: Player | undefined;
     const frame = document.createElement("iframe");
     frame.className = "shorts-native-frame";
@@ -90,6 +93,7 @@ export function YoutubeFeedPlayer({ videoId, title, start }: { videoId: string; 
             onStateChange(event) {
               if (!alive) return;
               if (event.data === 1) {
+                if(!counted){counted=true;playedRef.current?.();}
                 window.clearTimeout(watchdog);
                 setNote("");
                 container.dataset.playback = "playing";
