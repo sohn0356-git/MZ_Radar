@@ -4,6 +4,7 @@ import { ArrowLeft, Bookmark, ExternalLink, Play, Share2 } from "lucide-react";
 import type { Meme } from "@/lib/types";
 import { MemeCard } from "@/components/meme-card";
 import { SafeImage } from "@/components/safe-image";
+import { reportUrl } from "@/lib/media-policy";
 import { useState } from "react";
 
 export function MemeDetail({
@@ -48,7 +49,8 @@ export function MemeDetail({
       {!!Object.keys(meme.intensity).length&&<Section title="표현 강도">{Object.entries(meme.intensity).map(([label,value])=><div className="meter-row" key={label}><span>{label}</span><progress max={100} value={value}/><b>{value}%</b></div>)}</Section>}
       {!!Object.keys(meme.usageContext).length&&<Section title="사용 상황">{Object.entries(meme.usageContext).map(([place,guidance])=><div className="context-item" key={place}><b>{place}</b><span>{guidance}</span></div>)}</Section>}
       {!!meme.timeline.length&&<Section title="밈의 흐름">{meme.timeline.map((item,i)=><div className="timeline-item" key={i}><b>{item.date}</b><p>{item.event}</p></div>)}</Section>}
-      {!!meme.sources.length&&<Section title="출처">{meme.sources.filter(source=>/^https?:\\/\\//i.test(source.sourceUrl)).map((source,i)=><a className="editorial-source" href={source.sourceUrl} key={i} target="_blank" rel="noreferrer"><div><small>{sourceTypeLabel(source.sourceType)} · {source.isVerified?"검증됨":"참고자료"}</small><strong>{source.title||"원본 링크"}</strong></div><ExternalLink size={18}/></a>)}</Section>}
+      {!!meme.sources.length&&<Section title="출처">{meme.sources.filter(source=>source.sourceUrl.startsWith("https://")).map((source,i)=><a className="editorial-source" href={source.sourceUrl} key={i} target="_blank" rel="noreferrer"><div><small>{sourceTypeLabel(source.sourceType)} · {source.copyrightReviewed?"권리 검토됨":"권리 미확인 · 참고 링크"}</small><strong>{source.title||"원본 링크"}</strong>{source.copyrightOwner&&<small>{source.copyrightOwner}</small>}</div><ExternalLink size={18}/></a>)}</Section>}
+      <Section title="저작권 안내"><p>권리와 출처가 확인된 미디어만 표시합니다. 권리 침해가 의심되면 검토를 요청해 주세요.</p><a className="editorial-source" href={reportUrl(meme)} target="_blank" rel="noreferrer">저작권 검토 요청 (공개 GitHub 이슈)<ExternalLink size={18}/></a></Section>
       {!!related.length&&<Section title="함께 보면 좋은 밈"><div className="result-grid">{related.map(item=><MemeCard key={item.id} meme={item} saved={savedIds.includes(item.id)} onOpen={onOpenMeme} onToggleSave={onToggleSave}/>)}</div></Section>}
     </article>
   );
