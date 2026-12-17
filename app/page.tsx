@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { MemeRanking } from "@/components/meme-ranking";
 import { MemeQuiz } from "@/components/meme-quiz";
 import { BottomNav } from "@/components/bottom-nav";
 import { FeedView } from "@/components/feed-view";
@@ -25,7 +26,7 @@ import { memeRegion, type MemeRegion } from "@/lib/meme-region";
 import type { MemeSuggestionInput } from "@/lib/types";
 import { useEffect } from "react";
 
-export type Tab = "search" | "feed" | "quiz" | "profile";
+export type Tab = "search" | "feed" | "quiz" | "profile" | "rank";
 
 export default function Home() {
   const [region, setRegion] = useState<MemeRegion>("kr");
@@ -36,6 +37,9 @@ export default function Home() {
     setRegion(next);
     try { localStorage.setItem("meme-radar-region", next); } catch { /* Still apply this session. */ }
   };
+  const [counts,setCounts]=useState<Record<string,number>>({});
+  useEffect(()=>{try{setCounts(JSON.parse(localStorage.getItem("radar-play-counts")||"{}"));}catch{}},[]);
+  const countPlay=(id:string)=>setCounts(prev=>{const next={...prev,[id]:(prev[id]||0)+1};try{localStorage.setItem("radar-play-counts",JSON.stringify(next));}catch{}return next;});
   const [tab, setTab] = useState<Tab>("search");
   const [selectedMeme, setSelectedMeme] = useState<Meme | null>(null);
   const [memes, setMemes] = useState<Meme[]>([]);
@@ -190,7 +194,6 @@ export default function Home() {
             savedIds={savedIds}
             onToggleSave={toggleSave}
             onSearch={saveSearch}
-            onSuggestMeme={suggestMeme}
           />
         )}
         {tab === "feed" && (
@@ -199,9 +202,11 @@ export default function Home() {
             items={feedItems.filter(({meme}) => memeRegion(meme) === region)}
             savedIds={savedIds}
             onToggleSave={toggleSave}
+            onPlayed={countPlay}
             onOpenMeme={(meme) => openMeme(meme, "feed")}
           />
         )}
+        {tab === "rank" && <MemeRanking memes={memes} counts={counts} onOpen={openMeme}/>}
         {tab === "quiz" && <MemeQuiz memes={memes} />}
         {tab === "profile" && (
           <ProfileView
@@ -214,6 +219,7 @@ export default function Home() {
             user={auth.user}
             displayName={displayNameFor(auth.user)}
             authConfigured={auth.configured}
+            onSuggestMeme={suggestMeme}
             onSignIn={auth.signInWithGoogle}
             onSignOut={auth.signOut}
             onOpenMeme={(meme) => openMeme(meme, "direct")}
