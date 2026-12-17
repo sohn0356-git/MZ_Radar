@@ -21,7 +21,10 @@ export function FeedView({
   const [muted, setMuted] = useState(true);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
-  const visibleItems = items;
+  const [region,setRegion]=useState<"kr"|"global">("kr");
+  const visibleItems = items.filter(({meme})=> (meme.categories.includes("Global Memes")?"global":"kr")===region).sort((a,b)=>Date.parse(b.item.publishedAt)-Date.parse(a.item.publishedAt));
+  function changeRegion(next:"kr"|"global"){setRegion(next);setActiveIndex(0);containerRef.current?.scrollTo({top:0});}
+
 
   useEffect(() => {
     const container = containerRef.current;
@@ -36,7 +39,7 @@ export function FeedView({
 
   return (
     <section className="feed-shell">
-      <div className="shorts-heading"><strong>Shorts</strong></div>
+      <div className="shorts-heading" style={{display:"flex",gap:8,justifyContent:"center",pointerEvents:"auto"}}>{(["kr","global"] as const).map(r=><button key={r} type="button" aria-pressed={region===r} onClick={()=>changeRegion(r)} style={{border:0,borderRadius:24,padding:"8px 16px",background:region===r?"#d9ff73":"#211b40",color:region===r?"#211b40":"white",fontWeight:700}}>{r==="kr"?"국내 밈":"해외 밈"}</button>)}</div>
       {!visibleItems.length && (
         <div className="feed-empty">
           <strong>검증된 피드 미디어가 아직 없습니다</strong>
