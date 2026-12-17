@@ -29,7 +29,7 @@ export function FeedView({
   const visibleItems = useMemo(() => {
     const base = category === "Trending Now" ? items : items.filter(({ meme }) => meme.categories.includes(category));
     const ordered = base.length ? base : items;
-    return [...ordered, ...ordered, ...ordered];
+    return ordered;
   }, [category, items]);
 
   useEffect(() => {
@@ -41,10 +41,11 @@ export function FeedView({
     };
     container.addEventListener("scroll", onScroll, { passive: true });
     return () => container.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [visibleItems.length]);
 
   return (
     <section className="feed-shell">
+      <div className="shorts-heading"><strong>Shorts</strong><span>MEME RADAR</span></div>
       <div className="category-bar" aria-label="Feed categories">
         {feedCategories.map((item) => (
           <button
@@ -128,7 +129,7 @@ function FeedCard({
         {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
       </button>
       <div className="feed-info">
-        <span className="badge hot">{labelForTrend(item.trendStatus)} · 지수 {item.trendScore}</span>
+        <span className="badge hot">{labelForTrend(item.trendStatus)}</span>
         <h2>{meme.title}</h2>
         <p>{item.shortCaption || meme.shortDescription}</p>
         <button className="primary-btn" type="button" onClick={onOpen}>
@@ -137,15 +138,15 @@ function FeedCard({
       </div>
       <div className="feed-actions">
         <button className="icon-btn" type="button" onClick={onToggleSave} aria-label={saved ? "저장 취소" : "저장"}>
-          <Bookmark size={21} fill={saved ? "currentColor" : "none"} />
+          <Bookmark size={26} fill={saved ? "currentColor" : "none"} /><small>저장</small>
         </button>
         <button
           className="icon-btn"
           type="button"
           aria-label="공유"
-          onClick={() => navigator.share?.({ title: meme.title, text: meme.shortDescription })}
+          onClick={async () => {try {if(navigator.share) await navigator.share({title:meme.title,text:meme.shortDescription,url:location.href});else await navigator.clipboard.writeText(location.href);}catch{}}}
         >
-          <Share2 size={21} />
+          <Share2 size={26} /><small>공유</small>
         </button>
       </div>
     </article>
