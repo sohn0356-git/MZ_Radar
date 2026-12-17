@@ -1,6 +1,7 @@
 "use client";
 
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+import { safeMeme, allowedFeed } from "@/lib/media-policy";
 import { mockFeedItems, mockMemes } from "@/lib/mock-data";
 import type { FeedItem, Meme, MemeSource, MemeSuggestionInput, UsageExample } from "@/lib/types";
 
@@ -8,6 +9,7 @@ const useMockData = process.env.NEXT_PUBLIC_USE_SUPABASE === "false" || !isSupab
 export const isUsingMockData = useMockData;
 
 type MemeRow = {
+  copyright_owner?: string; license_type?: string; usage_basis?: string; embed_allowed?: boolean; copyright_reviewed?: boolean; reviewed_at?: string;
   id: string;
   slug: string;
   title: string;
@@ -32,6 +34,7 @@ type MemeRow = {
   updated_at: string;
   meme_aliases?: { alias: string }[];
   meme_sources?: {
+    copyright_owner?: string; license_type?: string; usage_basis?: string; embed_allowed?: boolean; copyright_reviewed?: boolean; reviewed_at?: string;
     id: string;
     source_type: string;
     source_url: string;
@@ -74,18 +77,18 @@ const memeSelect = `
 `;
 
 export async function fetchMemes(): Promise<Meme[]> {
-  if (useMockData) return mockMemes;
+  if (useMockData) return mockMemes.map(safeMeme);
   if (!supabase) return [];
   const { data, error } = await supabase
     .from("memes")
     .select(memeSelect)
     .order("trend_score", { ascending: false });
   if (error) throw error;
-  return (data as MemeRow[]).map(toMeme);
+  return (data as MemeRow[]).map(toMeme).map(safeMeme);
 }
 
 export async function fetchFeedItems(): Promise<{ item: FeedItem; meme: Meme }[]> {
-  if (useMockData) return mockFeedItems;
+  if (useMockData) return mockFeedItems.filter(({item,meme})=>allowedFeed(item,meme)).map(({item,meme})=>({item:{...item,thumbnailUrl:""},meme:safeMeme(meme)}));
   if (!supabase) return [];
   const { data, error } = await supabase
     .from("meme_feed_items")
@@ -96,7 +99,7 @@ export async function fetchFeedItems(): Promise<{ item: FeedItem; meme: Meme }[]
   return (data || []).map((row: any) => ({
     item: toFeedItem(row),
     meme: toMeme(row.memes)
-  }));
+  })).filter(({item,meme})=>allowedFeed(item,meme)).map(({item,meme})=>({item:{...item,thumbnailUrl:""},meme:safeMeme(meme)}));
 }
 
 export async function fetchSavedMemeIds(userId: string): Promise<string[]> {
@@ -214,6 +217,7 @@ export function searchMemes(memes: Meme[], query: string, category = "All") {
 function toMeme(row: MemeRow): Meme {
   return {
     id: row.id,
+    copyrightOwner: row.copyright_owner, licenseType: row.license_type, usageBasis: row.usage_basis, embedAllowed: row.embed_allowed, copyrightReviewed: row.copyright_reviewed, reviewedAt: row.reviewed_at,
     slug: row.slug,
     title: row.title,
     aliases: row.meme_aliases?.map((alias) => alias.alias) || [],
@@ -245,6 +249,7 @@ function toMeme(row: MemeRow): Meme {
 function toSource(row: NonNullable<MemeRow["meme_sources"]>[number]): MemeSource {
   return {
     id: row.id,
+    copyrightOwner: row.copyright_owner, licenseType: row.license_type, usageBasis: row.usage_basis, embedAllowed: row.embed_allowed, copyrightReviewed: row.copyright_reviewed, reviewedAt: row.reviewed_at,
     sourceType: row.source_type,
     sourceUrl: row.source_url,
     youtubeVideoId: row.youtube_video_id,
