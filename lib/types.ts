@@ -1,6 +1,7 @@
+import type { Rights } from "./media-policy";
 export type TrendStatus = "new" | "rising" | "trending" | "viral" | "stable" | "declining" | "revived" | "classic";
 
-export type MemeSource = {
+export type MemeSource = Rights & {
   id: string;
   sourceType: string;
   sourceUrl: string;
@@ -35,7 +36,7 @@ export type FeedItem = {
   publishedAt: string;
 };
 
-export type Meme = {
+export type Meme = Rights & {
   id: string;
   slug: string;
   title: string;
