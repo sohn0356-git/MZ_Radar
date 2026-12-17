@@ -4,8 +4,7 @@ const withScope = (path) => `${SCOPE_PATH}${path}`;
 const APP_SHELL = [withScope("/"), withScope("/manifest.webmanifest"), withScope("/icons/icon.svg")];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));
-
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL.map(path => new Request(path, { cache: "reload" })))));
 });
 
 self.addEventListener("message", (event) => { if (event.data?.type === "SKIP_WAITING") self.skipWaiting(); });
@@ -15,24 +14,30 @@ self.addEventListener("activate", (event) => {
     caches
       .keys()
       .then((keys) => Promise.all(keys.filter((key) => key.startsWith("mz-radar-shell-") && key !== CACHE_NAME).map((key) => caches.delete(key))))
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
   const request = event.request;
-  if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
+  const url = new URL(request.url);
+  if (request.method !== "GET" || url.origin !== self.location.origin || !url.pathname.startsWith(withScope("/"))) return;
 
   if (request.mode === "navigate") {
-    event.respondWith(
-      caches.open(CACHE_NAME).then(cache => cache.match(withScope("/"))).then(cached => cached || fetch(request))
-        .then((response) => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(withScope("/"), clone));
-          return response;
-        })
-        .catch(() => caches.match(withScope("/")))
-    );
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const shell = withScope("/");
+      try {
+        const response = await fetch(request, { cache: "no-store" });
+        if (response.ok && url.pathname === shell) {
+          try { await cache.put(shell, response.clone()); } catch { /* Storage may be full. */ }
+        }
+        if (response.ok || response.status < 500) return response;
+        return (await cache.match(shell)) || response;
+      } catch {
+        return (await cache.match(shell)) || Response.error();
+      }
+    })());
     return;
   }
 
