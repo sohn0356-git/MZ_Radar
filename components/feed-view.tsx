@@ -1,10 +1,10 @@
 "use client";
 
 import { Bookmark, Share2, Volume2, VolumeX } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FeedItem, Meme } from "@/lib/types";
 import { SafeImage } from "@/components/safe-image";
-import { labelForCategory, labelForTrend } from "@/lib/labels";
+import { labelForTrend } from "@/lib/labels";
 
 export function FeedView({
   items,
@@ -17,20 +17,11 @@ export function FeedView({
   onToggleSave: (id: string) => void;
   onOpenMeme: (meme: Meme) => void;
 }) {
-  const [category, setCategory] = useState("Trending Now");
   const [activeIndex, setActiveIndex] = useState(0);
   const [muted, setMuted] = useState(true);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
-  const feedCategories = useMemo(
-    () => ["Trending Now", ...Array.from(new Set(items.flatMap(({ meme }) => meme.categories))).filter((item) => item !== "Trending Now")],
-    [items]
-  );
-  const visibleItems = useMemo(() => {
-    const base = category === "Trending Now" ? items : items.filter(({ meme }) => meme.categories.includes(category));
-    const ordered = base.length ? base : items;
-    return ordered;
-  }, [category, items]);
+  const visibleItems = items;
 
   useEffect(() => {
     const container = containerRef.current;
@@ -45,23 +36,7 @@ export function FeedView({
 
   return (
     <section className="feed-shell">
-      <div className="shorts-heading"><strong>Shorts</strong><span>MEME RADAR</span></div>
-      <div className="category-bar" aria-label="Feed categories">
-        {feedCategories.map((item) => (
-          <button
-            key={item}
-            className={`chip ${category === item ? "active" : ""}`}
-            type="button"
-            onClick={() => {
-              setCategory(item);
-              setActiveIndex(0);
-              containerRef.current?.scrollTo({ top: 0 });
-            }}
-          >
-          {labelForCategory(item)}
-          </button>
-        ))}
-      </div>
+      <div className="shorts-heading"><strong>Shorts</strong></div>
       {!visibleItems.length && (
         <div className="feed-empty">
           <strong>검증된 피드 미디어가 아직 없습니다</strong>
