@@ -25,42 +25,16 @@ function chunk(type, data) {
 }
 
 function drawIcon(size) {
-  const raw = Buffer.alloc((size * 4 + 1) * size);
-  const cx = size / 2;
-  const cy = size / 2;
-  const radius = size * 0.35;
-  const faceRadius = size * 0.245;
-
-  for (let y = 0; y < size; y += 1) {
-    raw[y * (size * 4 + 1)] = 0;
-    for (let x = 0; x < size; x += 1) {
-      const offset = y * (size * 4 + 1) + 1 + x * 4;
-      const dx = x - cx;
-      const dy = y - cy;
-      const distance = Math.sqrt(dx * dx + dy * dy);
-      let color = [252, 250, 245, 255];
-      if (distance < radius) color = [10, 127, 114, 255];
-      if (distance < faceRadius) color = [255, 253, 248, 255];
-
-      const leftEye = Math.hypot(x - size * 0.43, y - size * 0.46);
-      const rightEye = Math.hypot(x - size * 0.61, y - size * 0.46);
-      if (leftEye < size * 0.043 || rightEye < size * 0.043) color = [18, 18, 16, 255];
-
-      const mouthY = size * 0.62;
-      const mouthX = Math.abs(x - cx);
-      if (Math.abs(y - mouthY - mouthX * 0.12) < size * 0.018 && mouthX < size * 0.13) {
-        color = [18, 18, 16, 255];
-      }
-
-      if (x > size * 0.62 && y < size * 0.36 && x + y < size * 0.92) color = [242, 85, 61, 255];
-
-      raw[offset] = color[0];
-      raw[offset + 1] = color[1];
-      raw[offset + 2] = color[2];
-      raw[offset + 3] = color[3];
-    }
-  }
-
+const raw=Buffer.alloc((size*4+1)*size);
+for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+const sums=[0,0,0];for(let sy=0;sy<4;sy++)for(let sx=0;sx<4;sx++){
+const X=(x+(sx+.5)/4)*512/size,Y=(y+(sy+.5)/4)*512/size,dx=X-256,dy=Y-256,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx);
+let c=[33,27,64];if([55,105,155].some(r=>Math.abs(d-r)<4.5))c=[182,164,255];
+if(d<155&&a>=-Math.PI/2&&a<=-Math.PI/6)c=c.map((v,i)=>Math.round(v*.2+[98,70,234][i]*.8));
+const q=Math.max(0,Math.min(1,(dx*134.23-dy*77.5)/(155*155)));
+if(Math.hypot(dx-q*134.23,dy+q*77.5)<5||d<17||Math.hypot(X-329,Y-151)<18)c=[217,255,115];
+for(let i=0;i<3;i++)sums[i]+=c[i];}
+const o=y*(size*4+1)+1+x*4;for(let i=0;i<3;i++)raw[o+i]=Math.round(sums[i]/16);raw[o+3]=255;}
   const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
   const ihdr = Buffer.alloc(13);
   ihdr.writeUInt32BE(size, 0);
