@@ -21,12 +21,21 @@ import {
   toggleSavedMeme
 } from "@/lib/meme-service";
 import type { FeedItem, Meme } from "@/lib/types";
+import { memeRegion, type MemeRegion } from "@/lib/meme-region";
 import type { MemeSuggestionInput } from "@/lib/types";
 import { useEffect } from "react";
 
 export type Tab = "search" | "feed" | "quiz" | "profile";
 
 export default function Home() {
+  const [region, setRegion] = useState<MemeRegion>("kr");
+  useEffect(() => {
+    try { if (localStorage.getItem("meme-radar-region") === "global") setRegion("global"); } catch { /* Browser storage may be unavailable. */ }
+  }, []);
+  const changeRegion = (next: MemeRegion) => {
+    setRegion(next);
+    try { localStorage.setItem("meme-radar-region", next); } catch { /* Still apply this session. */ }
+  };
   const [tab, setTab] = useState<Tab>("search");
   const [selectedMeme, setSelectedMeme] = useState<Meme | null>(null);
   const [memes, setMemes] = useState<Meme[]>([]);
@@ -172,6 +181,8 @@ export default function Home() {
         {tab === "search" && (
           <SearchView
             memes={memes}
+            region={region}
+            onRegionChange={changeRegion}
             loading={loadingData}
             selectedMeme={selectedMeme}
             onSelectMeme={(meme) => openMeme(meme, "search")}
@@ -184,7 +195,8 @@ export default function Home() {
         )}
         {tab === "feed" && (
           <FeedView
-            items={feedItems}
+            key={region}
+            items={feedItems.filter(({meme}) => memeRegion(meme) === region)}
             savedIds={savedIds}
             onToggleSave={toggleSave}
             onOpenMeme={(meme) => openMeme(meme, "feed")}
@@ -210,7 +222,14 @@ export default function Home() {
         )}
       </main>
       <div className={tab==="feed"?"shorts-nav-overlay":undefined}><BottomNav active={tab} onChange={setTab} /></div>
-      {loadingData && <div className="radar-loading" role="status" aria-live="polite"><div className="loading-radar" aria-hidden="true"/><strong>Meme Radar</strong><p>밈 데이터를 불러오는 중</p><div className="loading-track" role="progressbar" aria-label="데이터 로딩"><span/></div><small>잠시만 기다려 주세요.</small></div>}
+      {loadingData && (
+        <div className="radar-loading brand-loading" role="status" aria-live="polite">
+          <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/icons/radar-chat-v2.svg`} width={112} height={112} alt="" />
+          <strong>Meme Radar</strong>
+          <div className="brand-load-signal" aria-hidden="true"><i/><i/><i/></div>
+          <p>밈을 불러오는 중</p>
+        </div>
+      )}
     </>
   );
 }

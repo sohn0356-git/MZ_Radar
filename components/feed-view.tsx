@@ -21,11 +21,7 @@ export function FeedView({
   const [pageVisible, setPageVisible] = useState(true);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
-  const [region,setRegion]=useState<"kr"|"global">("kr");
-  const visibleItems = items.filter(({meme})=> (meme.categories.includes("Global Memes")?"global":"kr")===region).sort((a,b)=>Date.parse(b.item.publishedAt)-Date.parse(a.item.publishedAt));
-  function changeRegion(next:"kr"|"global"){setRegion(next);setActiveIndex(0);containerRef.current?.scrollTo({top:0});}
-
-
+  const visibleItems = [...items].sort((a,b)=>Date.parse(b.item.publishedAt)-Date.parse(a.item.publishedAt));
   useEffect(() => {
     const sync = () => setPageVisible(document.visibilityState === "visible");
     sync();
@@ -42,7 +38,6 @@ export function FeedView({
 
   return (
     <section className="feed-shell">
-      <div className="shorts-heading">{(["kr","global"] as const).map(r=><button key={r} type="button" aria-pressed={region===r} onClick={()=>changeRegion(r)}>{r==="kr"?"국내 밈":"해외 밈"}</button>)}</div>
       {!visibleItems.length && (
         <div className="feed-empty">
           <strong>연결된 영상이 아직 없어요</strong>

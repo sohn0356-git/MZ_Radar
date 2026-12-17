@@ -2,6 +2,7 @@
 
 import { Bookmark } from "lucide-react";
 import { SafeImage } from "@/components/safe-image";
+import { memePoster } from "@/lib/meme-poster";
 import type { Meme } from "@/lib/types";
 
 export function MemeCard({
@@ -18,7 +19,7 @@ export function MemeCard({
   return (
     <article className="meme-card" onClick={() => onOpen(meme)} onKeyDown={e=>{if(e.target===e.currentTarget&&(e.key==="Enter"||e.key===" ")){e.preventDefault();onOpen(meme);}}} role="button" tabIndex={0}>
       <div className="thumb">
-        <SafeImage src={meme.thumbnailUrl?.endsWith("icon.svg")?undefined:meme.thumbnailUrl} label={meme.title} />
+        <SafeImage src={meme.thumbnailUrl?.endsWith("icon.svg")?undefined:meme.thumbnailUrl} label={meme.title} fallbackSrc={memePoster(meme.id)} />
       </div>
       <div className="card-copy">
         <div className="card-head">

@@ -6,9 +6,9 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   const scope = `${basePath || ""}/`;
-  const iconSvg = `${basePath}/icons/icon.svg`;
-  const icon192 = `${basePath}/icons/icon-192.png`;
-  const icon512 = `${basePath}/icons/icon-512.png`;
+  const iconSvg = `${basePath}/icons/radar-chat-v2.svg`;
+  const icon192 = `${basePath}/icons/radar-chat-v2-192.png`;
+  const icon512 = `${basePath}/icons/radar-chat-v2-512.png`;
 
   return {
     name: "Meme Radar",
@@ -19,8 +19,8 @@ export default function manifest(): MetadataRoute.Manifest {
     scope,
     display: "standalone",
     orientation: "portrait",
-    background_color: "#211b40",
-    theme_color: "#211b40",
+    background_color: "#161127",
+    theme_color: "#161127",
     categories: ["entertainment", "education", "social"],
     lang: "ko",
     icons: [

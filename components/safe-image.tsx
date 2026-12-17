@@ -7,16 +7,18 @@ export function SafeImage({
   alt,
   label,
   className,
+  fallbackSrc,
   loading = "lazy"
 }: {
   src?: string | null;
   alt?: string;
   label: string;
   className?: string;
+  fallbackSrc?: string;
   loading?: "eager" | "lazy";
 }) {
-  const [failed, setFailed] = useState(false);
-  const usableSrc = src && src.trim() && !failed ? src : "";
+  const [failedSrc, setFailedSrc] = useState<string>();
+  const usableSrc = src?.trim() && src !== failedSrc ? src : fallbackSrc;
   const initials = useMemo(() => buildInitials(label), [label]);
 
   if (!usableSrc) {
@@ -33,7 +35,7 @@ export function SafeImage({
       src={usableSrc}
       alt={alt || ""}
       loading={loading}
-      onError={() => setFailed(true)}
+      onError={usableSrc === fallbackSrc ? undefined : () => setFailedSrc(usableSrc)}
     />
   );
 }

@@ -3,6 +3,8 @@
 import { Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { searchMemes } from "@/lib/meme-service";
+import { memeRegion, type MemeRegion } from "@/lib/meme-region";
+import { memePoster } from "@/lib/meme-poster";
 import type { Meme } from "@/lib/types";
 import type { MemeSuggestionInput } from "@/lib/types";
 import { MemeCard } from "@/components/meme-card";
@@ -12,6 +14,8 @@ import { labelForTrend } from "@/lib/labels";
 
 export function SearchView({
   memes,
+  region,
+  onRegionChange,
   loading,
   selectedMeme,
   onSelectMeme,
@@ -22,6 +26,8 @@ export function SearchView({
   onSuggestMeme
 }: {
   memes: Meme[];
+  region: MemeRegion;
+  onRegionChange: (region: MemeRegion) => void;
   loading: boolean;
   selectedMeme: Meme | null;
   onSelectMeme: (meme: Meme) => void;
@@ -35,8 +41,9 @@ export function SearchView({
   const [showSuggest, setShowSuggest] = useState(false);
   const [suggestionStatus, setSuggestionStatus] = useState("");
 
-  const results = useMemo(() => searchMemes(memes.filter(m => !query.trim() || [m.title,m.meaning,m.shortDescription,...m.aliases,...m.categories].some(v=>normalize(v||"").includes(normalize(query)))), query, "All"), [memes, query]);
-  const suggestions = useMemo(() => buildSuggestions(memes, query).slice(0, 8), [memes, query]);
+  const regionalMemes = useMemo(() => memes.filter(meme => memeRegion(meme) === region), [memes, region]);
+  const results = useMemo(() => searchMemes(regionalMemes.filter(m => !query.trim() || [m.title,m.meaning,m.shortDescription,...m.aliases,...m.categories].some(v=>normalize(v||"").includes(normalize(query)))), query, "All"), [regionalMemes, query]);
+  const suggestions = useMemo(() => buildSuggestions(regionalMemes, query).slice(0, 8), [regionalMemes, query]);
 
   useEffect(() => {
     const handle = window.setTimeout(() => onSearch(query), 700);
@@ -59,6 +66,14 @@ export function SearchView({
   return (
     <section className="gallery-page">
       <div className="search-stage">
+        <div className="search-region-toggle" role="group" aria-label="밈 지역">
+          {(["kr", "global"] as const).map((option) => (
+            <button key={option} type="button" aria-pressed={region === option}
+              onClick={() => { if (option !== region) { onRegionChange(option); window.scrollTo({top:0}); } }}>
+              {option === "kr" ? "국내" : "해외"}
+            </button>
+          ))}
+        </div>
         <label className="search-box">
           <Search size={22} />
           <input
@@ -80,7 +95,7 @@ export function SearchView({
                   onSelectMeme(meme);
                 }}
               >
-                <SafeImage src={meme.thumbnailUrl} label={meme.title} />
+                <SafeImage src={meme.thumbnailUrl} label={meme.title} fallbackSrc={memePoster(meme.id)} />
                 <span>
                   <b>{label}</b>
                   <small>{meme.title} · {reason}</small>

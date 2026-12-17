@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y2="1"><stop stop-color="#161127"/><stop offset="1" stop-color="#38235c"/></linearGradient>
+    <linearGradient id="beam" x1="0" x2="1" y2="1"><stop stop-color="#b9ff70"/><stop offset="1" stop-color="#eaff89"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect x="65" y="65" width="382" height="382" rx="102" fill="none" stroke="#d4bbff" stroke-opacity=".19" stroke-width="3"/>
+  <rect x="77" y="77" width="358" height="358" rx="92" fill="none" stroke="#d4bbff" stroke-opacity=".10" stroke-width="2"/>
+  <path d="M154 177q0-34 34-34h136q34 0 34 34v122q0 34-34 34h-61l-45 38v-38h-30q-34 0-34-34z" fill="url(#beam)"/>
+  <g fill="none" stroke="#23183b" stroke-width="9">
+    <circle cx="251" cy="237" r="54"/>
+    <circle cx="251" cy="237" r="31" opacity=".65"/>
+    <path d="M251 237l48-33" stroke-linecap="round"/>
+  </g>
+  <circle cx="251" cy="237" r="8" fill="#23183b"/>
+  <circle cx="299" cy="204" r="10" fill="#7044b3" stroke="#ddff89" stroke-width="4"/>
+</svg>
