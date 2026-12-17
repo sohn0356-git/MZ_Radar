@@ -20,7 +20,6 @@ import {
   submitMemeSuggestion,
   toggleSavedMeme
 } from "@/lib/meme-service";
-import { mockFeedItems, mockMemes } from "@/lib/mock-data";
 import type { FeedItem, Meme } from "@/lib/types";
 import type { MemeSuggestionInput } from "@/lib/types";
 import { useEffect } from "react";
@@ -42,26 +41,33 @@ export default function Home() {
 
   useEffect(() => {
     let cancelled = false;
-    setLoadingData(true);
+    let sequence = 0;
+    const refresh = () => {
+    const request = ++sequence;
     Promise.all([fetchMemes(), fetchFeedItems()])
       .then(([nextMemes, nextFeedItems]) => {
-        if (cancelled) return;
-        setMemes(nextMemes.length ? nextMemes : mockMemes);
-        setFeedItems(nextFeedItems.length ? nextFeedItems : mockFeedItems);
+        if (cancelled || request !== sequence) return;
+        setMemes(nextMemes);
+        setFeedItems(nextFeedItems);
         setDataError("");
       })
       .catch((error) => {
-        if (!cancelled) {
-          setMemes(mockMemes);
-          setFeedItems(mockFeedItems);
+        if (!cancelled && request === sequence) {
           setDataError(error.message || "Failed to load meme data.");
         }
       })
       .finally(() => {
-        if (!cancelled) setLoadingData(false);
+        if (!cancelled && request === sequence) setLoadingData(false);
       });
+    };
+    refresh();
+    const onVisible = () => { if (document.visibilityState === "visible") refresh(); };
+    document.addEventListener("visibilitychange", onVisible);
+    const timer = window.setInterval(onVisible, 60000);
     return () => {
       cancelled = true;
+      document.removeEventListener("visibilitychange", onVisible);
+      window.clearInterval(timer);
     };
   }, []);
 
