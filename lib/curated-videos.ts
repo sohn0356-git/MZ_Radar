@@ -1,0 +1,179 @@
+// Curated public addresses only. Clips stay on their original platform.
+export const curatedVideos = [
+  {
+    "id": "sulky-beef",
+    "title": "삐졌으니까 소고기 사줘",
+    "date": "2026-12-16",
+    "description": "삐진 기분을 소고기로 풀어 달라는 말을 장난스럽게 반복하는 밈.",
+    "url": "https://www.youtube.com/watch?v=x_QbW49I5HA",
+    "videoId": "x_QbW49I5HA",
+    "channel": "초미의일상",
+    "source": "https://www.kmeme.co.kr/meme/삐졌으니까-소고기사줘",
+    "region": "kr"
+  },
+  {
+    "id": "bathroom-dream",
+    "title": "화장실 가는 꿈이었어",
+    "date": "2026-12-16",
+    "description": "꿈에서 화장실에 갔다는 설정을 반전으로 쓰는 애니메이션 밈.",
+    "url": "https://www.youtube.com/watch?v=E-AUOogD_VQ",
+    "videoId": "E-AUOogD_VQ",
+    "channel": "HOWCOW uuu",
+    "source": "https://www.kmeme.co.kr/meme/화장실-가는-꿈이었어",
+    "region": "kr"
+  },
+  {
+    "id": "where-taxi",
+    "title": "어디야 넌 어디야",
+    "date": "2026-12-15",
+    "description": "위치를 묻는 말과 택시라는 답을 리듬에 맞춰 주고받는 음원 밈.",
+    "url": "https://www.youtube.com/shorts/8Urlm0J-Lgo",
+    "videoId": "8Urlm0J-Lgo",
+    "channel": "허니B",
+    "source": "https://www.kmeme.co.kr/meme/어디야-넌-어디야",
+    "region": "kr"
+  },
+  {
+    "id": "stereo-love-funk",
+    "title": "STEREO LOVE FUNK 댄스 챌린지",
+    "date": "2026-12-06",
+    "description": "같은 곡에 맞춰 춤을 추거나 영상 속 춤의 레벨을 맞히는 챌린지.",
+    "url": "https://www.youtube.com/shorts/T7cE_YhnqkI",
+    "videoId": "T7cE_YhnqkI",
+    "channel": "민서율 seoyool",
+    "source": "https://www.kmeme.co.kr/meme/stereo-love-funk-댄스-챌린지",
+    "region": "kr"
+  },
+  {
+    "id": "stop-stop-dance",
+    "title": "하지하지마 챌린지",
+    "date": "2026",
+    "description": "갓세븐의 곡에 맞춰 손을 흔드는 포인트 안무 챌린지.",
+    "url": "https://www.youtube.com/shorts/nCDTT-BUpCU",
+    "videoId": "nCDTT-BUpCU",
+    "channel": "덥즈보관함",
+    "source": "https://www.kmeme.co.kr/meme/하지하지마-챌린지",
+    "region": "kr"
+  },
+  {
+    "id": "cortis-redred",
+    "title": "팔랑귀 댄스",
+    "date": "2026",
+    "description": "코르티스 REDRED의 귀 옆 손동작을 따라 추는 챌린지.",
+    "url": "https://www.youtube.com/watch?v=j6eM-M4n_TI",
+    "videoId": "j6eM-M4n_TI",
+    "channel": "JINIDANCE_official",
+    "source": "https://www.kmeme.co.kr/meme/팔랑귀댄스",
+    "region": "kr"
+  },
+  {
+    "id": "yang-euiji",
+    "title": "자려고 누웠는데 양의지",
+    "date": "2026",
+    "description": "익숙한 멜로디에 야구선수 이름을 끼워 넣어 부르는 밈.",
+    "url": "https://www.youtube.com/watch?v=q5GEU3EQy-4",
+    "videoId": "q5GEU3EQy-4",
+    "channel": "KBOPLAYLIST",
+    "source": "https://www.kmeme.co.kr/meme/자려고-누웠는데-양의지",
+    "region": "kr"
+  },
+  {
+    "id": "pretty-girl",
+    "title": "리센느 Pretty Girl 챌린지",
+    "date": "2026-12",
+    "description": "리센느의 리메이크곡 포인트 안무를 따라 추는 챌린지.",
+    "url": "https://www.youtube.com/shorts/Pkx3I_GbyTM",
+    "videoId": "Pkx3I_GbyTM",
+    "channel": "아이돌zip",
+    "source": "https://www.kmeme.co.kr/meme/리센느-pretty-girl-챌린지",
+    "region": "kr"
+  },
+  {
+    "id": "illitarrest",
+    "title": "체포하겠어 챌린지",
+    "date": "2026",
+    "description": "아일릿의 포인트 안무를 따라 추는 챌린지. 링크는 채령이 함께한 공식 영상.",
+    "url": "https://www.youtube.com/watch?v=Fk526q1hOwg",
+    "videoId": "Fk526q1hOwg",
+    "channel": "ILLIT",
+    "source": "https://www.kmeme.co.kr/meme/체포하겠어-챌린지",
+    "region": "kr"
+  },
+  {
+    "id": "frozen-cat",
+    "title": "꽁냥이 챌린지",
+    "date": "2024",
+    "description": "얼어붙은 한강을 걷는 고양이 뉴스 멘트에 맞춰 춤을 추는 챌린지.",
+    "url": "https://www.youtube.com/watch?v=WPd9Jj3qY9o",
+    "videoId": "WPd9Jj3qY9o",
+    "channel": "깔깔쇼츠",
+    "source": "https://www.kmeme.co.kr/meme/꽁냥이-챌린지",
+    "region": "kr"
+  },
+  {
+    "id": "tom-jerry-twist",
+    "title": "톰과 제리식 반전",
+    "date": "2026-12-15",
+    "description": "톰과 제리처럼 장난을 주고받다가 마지막에 반전이 나오는 코미디 쇼츠.",
+    "url": "https://www.youtube.com/shorts/lW6tbLUbwS4",
+    "videoId": "lW6tbLUbwS4",
+    "channel": "KL BRO Biju Rithvik",
+    "source": "https://fomo.place/posts/youtube-trending-shorts-20261215/",
+    "region": "global"
+  },
+  {
+    "id": "for-best-friend",
+    "title": "찐친 애니메이션 밈",
+    "date": "2026-12-12",
+    "description": "친한 친구를 소재로 한 Nutshell Animations의 짧은 애니메이션 밈.",
+    "url": "https://www.youtube.com/shorts/Cqbn3iwI1Jw",
+    "videoId": "Cqbn3iwI1Jw",
+    "channel": "Nutshell Animations",
+    "source": "https://fomo.place/posts/youtube-trending-shorts-20261213/",
+    "region": "global"
+  },
+  {
+    "id": "louis-funny-moments",
+    "title": "LouisAyy 코미디 모음",
+    "date": "2026-12-12",
+    "description": "LouisAyy 채널에 올라온 짧은 코미디 장면 모음.",
+    "url": "https://www.youtube.com/shorts/PQs-0Voj3BY",
+    "videoId": "PQs-0Voj3BY",
+    "channel": "LouisAyy",
+    "source": "https://fomo.place/posts/youtube-trending-shorts-20261213/",
+    "region": "global"
+  },
+  {
+    "id": "scared-amaira",
+    "title": "누가 아마이라를 놀라게 했을까?",
+    "date": "2026-12-11",
+    "description": "학교에서 친구를 놀라게 하는 상황을 소재로 한 코미디 쇼츠.",
+    "url": "https://www.youtube.com/shorts/qQYZVZAcqvo",
+    "videoId": "qQYZVZAcqvo",
+    "channel": "Simran Makhija",
+    "source": "https://fomo.place/posts/youtube-trending-shorts-20261212/",
+    "region": "global"
+  },
+  {
+    "id": "fake-chair-prank",
+    "title": "가짜 의자 장난",
+    "date": "2026-12-11",
+    "description": "형제자매가 가짜 의자로 장난을 꾸미는 코미디 쇼츠.",
+    "url": "https://www.youtube.com/shorts/uQBg0kRMBUo",
+    "videoId": "uQBg0kRMBUo",
+    "channel": "Uwi Ireng",
+    "source": "https://fomo.place/posts/youtube-trending-shorts-20261212/",
+    "region": "global"
+  },
+  {
+    "id": "half-reps",
+    "title": "운동 반만 하기 밈",
+    "date": "2026-12-11",
+    "description": "운동 동작을 반만 하는 모습을 소재로 한 헬스장 공감 밈.",
+    "url": "https://www.youtube.com/shorts/-Qfs26yL9A0",
+    "videoId": "-Qfs26yL9A0",
+    "channel": "Judah Bennett",
+    "source": "https://fomo.place/posts/youtube-trending-shorts-20261212/",
+    "region": "global"
+  }
+];
