@@ -2,7 +2,9 @@
 
 import { Bookmark, Clock, History, LogIn, LogOut, Search } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
-import type { Meme } from "@/lib/types";
+import { useState } from "react";
+import { SuggestMemeSheet } from "./search-view";
+import type { MemeSuggestionInput, Meme } from "@/lib/types";
 import { avatarFor } from "@/components/use-auth";
 import { SafeImage } from "@/components/safe-image";
 
@@ -21,7 +23,8 @@ export function ProfileView({
   onSignIn,
   onSignOut,
   onOpenMeme,
-  onToggleSave
+  onToggleSave,
+  onSuggestMeme
 }: {
   memes: Meme[];
   savedMemes: Meme[];
@@ -43,13 +46,17 @@ export function ProfileView({
   onSignOut: () => void;
   onOpenMeme: (meme: Meme) => void;
   onToggleSave: (id: string) => void;
+  onSuggestMeme: (input: MemeSuggestionInput) => Promise<"local" | "remote">;
 }) {
+  const [showSuggest,setShowSuggest]=useState(false);
+  const [status,setStatus]=useState("");
+  const suggestion=<><button className="add-meme-btn" onClick={()=>setShowSuggest(true)}>＋ 새로운 밈 제안하기</button>{showSuggest&&<SuggestMemeSheet onClose={()=>setShowSuggest(false)} onSubmit={async input=>{const result=await onSuggestMeme(input);setStatus(result==="remote"?"검토 요청 완료":"이 기기에 임시 저장했어요.");setShowSuggest(false);}}/>}{status&&<p role="status">{status}</p>}</>;
   const viewedMemes = viewedIds
     .map((id) => memes.find((meme) => meme.id === id))
     .filter(Boolean) as Meme[];
   const workplaceCount = savedMemes.filter((meme) => meme.categories.includes("Workplace")).length;
 
-  if (!user) return <section className="profile-login"><div className="radar-edition"><span>YOUR RADAR</span><h2>나만의<br/>밈 아카이브.</h2><p>로그인하고 저장한 밈과 활동 기록을 확인하세요.</p></div><button className="primary-btn" disabled={!authConfigured} onClick={onSignIn}><LogIn size={18}/> Google로 로그인</button>{!authConfigured&&<p className="muted">현재 로그인 서비스가 연결되지 않았습니다.</p>}</section>;
+  if (!user) return <section className="profile-login"><div className="radar-edition"><span>YOUR RADAR</span><h2>나만의<br/>밈 아카이브.</h2><p>로그인하고 저장한 밈과 활동 기록을 확인하세요.</p></div><button className="primary-btn" disabled={!authConfigured} onClick={onSignIn}><LogIn size={18}/> Google로 로그인</button>{!authConfigured&&<p className="muted">현재 로그인 서비스가 연결되지 않았습니다.</p>}{suggestion}</section>;
   return (
     <section>
       <div className="profile-panel profile-hero">
@@ -93,7 +100,7 @@ export function ProfileView({
       </div>
 
       <div className="profile-panel">
-        <h2>내 제안</h2>
+        <h2>내 제안</h2>{suggestion}
         {suggestions.length ? (
           <div className="suggestion-list">
             {suggestions.map((item) => (
