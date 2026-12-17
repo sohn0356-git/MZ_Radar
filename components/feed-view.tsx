@@ -11,19 +11,23 @@ export function FeedView({
   savedIds,
   onToggleSave,
   onOpenMeme,
-  onPlayed
+  onPlayed,
+  onWatch
 }: {
   items: { item: FeedItem; meme: Meme }[];
   savedIds: string[];
   onToggleSave: (id: string) => void;
   onOpenMeme: (meme: Meme) => void;
   onPlayed: (id:string)=>void;
+  onWatch:(id:string,seconds:number,duration:number)=>void;
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [pageVisible, setPageVisible] = useState(true);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
-  const visibleItems = [...items].sort((a,b)=>Date.parse(b.item.publishedAt)-Date.parse(a.item.publishedAt));
+  const [order]=useState(()=>{let stats:Record<string,{n:number;s:number;r:number}>={};try{stats=JSON.parse(localStorage.getItem("radar-watch-v1")||"{}");}catch{}const score=(id:string)=>{const x=stats[id];return x?(0.65*(x.s+30)/(x.n+3)/30+0.35*(x.r+1.2)/(x.n+3)):0.36;};const ranked=[...items].sort((a,b)=>score(b.item.id)-score(a.item.id)||Date.parse(b.item.publishedAt)-Date.parse(a.item.publishedAt));const fresh=ranked.filter(x=>!stats[x.item.id]);const rest=ranked.filter(x=>stats[x.item.id]);const result:typeof ranked=[];while(rest.length||fresh.length){result.push((result.length%5===4&&fresh.length?fresh.shift():rest.shift()||fresh.shift())!);}return result.map(x=>x.item.id);});
+  const positions=new Map(order.map((id,i)=>[id,i]));
+  const visibleItems=[...items].sort((a,b)=>(positions.get(a.item.id)??Infinity)-(positions.get(b.item.id)??Infinity)||Date.parse(b.item.publishedAt)-Date.parse(a.item.publishedAt));
   useEffect(() => {
     const sync = () => setPageVisible(document.visibilityState === "visible");
     sync();
@@ -64,7 +68,8 @@ export function FeedView({
               saved={savedIds.includes(meme.id)}
               onToggleSave={() => onToggleSave(meme.id)}
               onPlayed={()=>onPlayed(meme.id)}
-              onOpen={()=> => onOpenMeme(meme)}
+              onWatch={(seconds,duration)=>onWatch(item.id,seconds,duration)}
+              onOpen={()=> onOpenMeme(meme)}
             />
           ))}
         </div>
@@ -89,6 +94,7 @@ function FeedCard({
   onToggleSave: () => void;
   onOpen: () => void;
   onPlayed:()=>void;
+  onWatch:(seconds:number,duration:number)=>void;
 }) {
   const videoId = [item.youtubeVideoId, youtubeId(item.mediaUrl), youtubeId(item.sourceUrl)].find(v=>v&&/^[\w-]{11}$/.test(v));
   const social = [item.mediaUrl,item.sourceUrl].map(socialEmbed).find(Boolean);
@@ -98,7 +104,7 @@ function FeedCard({
     <article className="feed-card" data-active={active}>
       <div className="shorts-media">
         {active && videoId ? (
-          <YoutubeFeedPlayer key={videoId} videoId={videoId} title={meme.title} onPlayed={onPlayed} start={item.youtubeTimestamp ? timestampToSeconds(item.youtubeTimestamp) : 0} />
+          <YoutubeFeedPlayer key={videoId} videoId={videoId} title={meme.title} onPlayed={onPlayed} onWatch={onWatch} start={item.youtubeTimestamp ? timestampToSeconds(item.youtubeTimestamp) : 0} />
         ) : active && embedSrc ? (
           <div className="shorts-player-host">
             <iframe className="shorts-native-frame" src={embedSrc} title={meme.title}
