@@ -85,9 +85,10 @@ function FeedCard({
 }) {
   const videoId = [item.youtubeVideoId, youtubeId(item.mediaUrl), youtubeId(item.sourceUrl)].find(v=>v&&/^[\w-]{11}$/.test(v));
   const directVideo = [item.mediaUrl,item.sourceUrl].find(v=>/^https:\/\//i.test(v)&&/\.(mp4|webm|ogg)(?:[?#]|$)/i.test(v));
+  const social = [item.mediaUrl,item.sourceUrl].map(socialEmbed).find(Boolean);
   const embedSrc = videoId
     ? `https://www.youtube.com/embed/${videoId}?autoplay=1&loop=1&playlist=${videoId}&mute=${muted ? 1 : 0}&playsinline=1&controls=0&rel=0${item.youtubeTimestamp ? `&start=${timestampToSeconds(item.youtubeTimestamp)}` : ""}`
-    : "";
+    : social?.embed || "";
 
   return (
     <article className="feed-card">
@@ -105,13 +106,13 @@ function FeedCard({
       ) : (
         <SafeImage src={item.thumbnailUrl} label={meme.title} loading={active ? "eager" : "lazy"} />
       )}
-      <button className="sound-chip" type="button" onClick={onToggleMute}>
+      {!social && <button className="sound-chip" type="button" onClick={onToggleMute}>
         {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
-      </button>
+      </button>}
       <div className="feed-info">
-        <span className="badge hot">{labelForTrend(item.trendStatus)}</span>
+        <span className="badge hot">{social?.platform || (videoId?"YouTube":labelForTrend(item.trendStatus))}</span>
         <h2>{meme.title}</h2>
-        <p>{item.shortCaption || meme.shortDescription}</p>{(videoId||directVideo)&&<a className="feed-source-link" href={videoId?"https://www.youtube.com/watch?v="+videoId:directVideo} target="_blank" rel="noreferrer">원본 영상 열기 ↗</a>}
+        <p>{item.shortCaption || meme.shortDescription}</p>{(videoId||directVideo||social)&&<a className="feed-source-link" href={videoId?"https://www.youtube.com/watch?v="+videoId:directVideo||social?.url} target="_blank" rel="noreferrer">원본 영상 열기 ↗</a>}
         <button className="primary-btn" type="button" onClick={onOpen}>
           자세히 보기
         </button>
@@ -140,3 +141,5 @@ function timestampToSeconds(timestamp: string) {
 }
 
 function youtubeId(value:string){try{const u=new URL(value);const h=u.hostname.toLowerCase();const p=u.pathname.split("/").filter(Boolean);if(h==="youtu.be")return p[0];if(["youtube.com","www.youtube.com","m.youtube.com","www.youtube-nocookie.com"].includes(h))return u.searchParams.get("v")||(["shorts","embed","live"].includes(p[0])?p[1]:null);return null;}catch{return null;}}
+
+function socialEmbed(value:string){try{const u=new URL(value);const p=u.pathname.split("/").filter(Boolean);if(["instagram.com","www.instagram.com"].includes(u.hostname)&&["reel","reels","p"].includes(p[0])&&/^[A-Za-z0-9_-]+$/.test(p[1]||""))return {platform:"Instagram",embed:"https://www.instagram.com/reel/"+p[1]+"/embed/",url:u.href};if(["tiktok.com","www.tiktok.com"].includes(u.hostname)&&p[1]==="video"&&/^\d+$/.test(p[2]||""))return {platform:"TikTok",embed:"https://www.tiktok.com/player/v1/"+p[2]+"?autoplay=1&loop=1",url:u.href};return null;}catch{return null;}}
