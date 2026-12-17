@@ -5,7 +5,7 @@ import { safeMeme, allowedFeed } from "@/lib/media-policy";
 import { mockFeedItems, mockMemes } from "@/lib/mock-data";
 import type { FeedItem, Meme, MemeSource, MemeSuggestionInput, UsageExample } from "@/lib/types";
 
-const useMockData = process.env.NEXT_PUBLIC_USE_SUPABASE === "false" || !isSupabaseConfigured;
+const useMockData = !isSupabaseConfigured;
 export const isUsingMockData = useMockData;
 
 type MemeRow = {
@@ -76,30 +76,13 @@ const memeSelect = `
   meme_feed_items(*)
 `;
 
+// Editorial catalog is bundled with the Git deployment; Supabase is for user activity and suggestions.
 export async function fetchMemes(): Promise<Meme[]> {
-  if (useMockData) return mockMemes.map(safeMeme);
-  if (!supabase) return [];
-  const { data, error } = await supabase
-    .from("memes")
-    .select(memeSelect)
-    .order("trend_score", { ascending: false });
-  if (error) throw error;
-  return (data as MemeRow[]).map(toMeme).map(safeMeme);
+  return mockMemes.map(safeMeme);
 }
 
 export async function fetchFeedItems(): Promise<{ item: FeedItem; meme: Meme }[]> {
-  if (useMockData) return mockFeedItems.filter(({item,meme})=>allowedFeed(item,meme)).map(({item,meme})=>({item:{...item,thumbnailUrl:""},meme:safeMeme(meme)}));
-  if (!supabase) return [];
-  const { data, error } = await supabase
-    .from("meme_feed_items")
-    .select(`*, memes(${memeSelect})`)
-    .order("trend_score", { ascending: false })
-    .order("published_at", { ascending: false });
-  if (error) throw error;
-  return (data || []).map((row: any) => ({
-    item: toFeedItem(row),
-    meme: toMeme(row.memes)
-  })).filter(({item,meme})=>allowedFeed(item,meme)).map(({item,meme})=>({item:{...item,thumbnailUrl:""},meme:safeMeme(meme)}));
+  return mockFeedItems.filter(({item,meme})=>allowedFeed(item,meme)).map(({item,meme})=>({item:{...item,thumbnailUrl:""},meme:safeMeme(meme)}));
 }
 
 export async function fetchSavedMemeIds(userId: string): Promise<string[]> {
