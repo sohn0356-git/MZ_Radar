@@ -4,6 +4,7 @@ import { Bookmark, ExternalLink, Share2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { FeedItem, Meme } from "@/lib/types";
 import { SafeImage } from "@/components/safe-image";
+import { memePoster } from "@/lib/meme-poster";
 import { YoutubeFeedPlayer } from "@/components/youtube-feed-player";
 
 export function FeedView({
@@ -85,7 +86,8 @@ function FeedCard({
   saved,
   onToggleSave,
   onOpen,
-  onPlayed
+  onPlayed,
+  onWatch
 }: {
   item: FeedItem;
   meme: Meme;
@@ -112,7 +114,7 @@ function FeedCard({
               referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
           </div>
         ) : (
-          <SafeImage src={item.thumbnailUrl || meme.thumbnailUrl} label={meme.title} loading="lazy" />
+          <SafeImage src={item.thumbnailUrl || meme.thumbnailUrl} label={meme.title} fallbackSrc={memePoster(meme.id)} loading="lazy" />
         )}
       </div>
       <div className="shorts-meta">
