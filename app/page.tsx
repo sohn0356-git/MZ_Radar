@@ -143,7 +143,7 @@ export default function Home() {
   return (
     <>
       {!store.onboarded && <Onboarding onComplete={store.finishOnboarding} />}
-      <main className="app-shell">
+      <main className={`app-shell ${tab==="feed"?"shorts-mode":""}`}>
         <div className="topbar">
           <div>
             <p className="eyebrow">Meme Radar</p>
@@ -190,11 +190,11 @@ export default function Home() {
         {tab === "profile" && (
           <ProfileView
             memes={memes}
-            savedMemes={savedMemes}
-            savedIds={savedIds}
-            viewedIds={viewedIds}
-            searches={searches}
-            suggestions={store.suggestions}
+            savedMemes={isUsingMockData?[]:savedMemes}
+            savedIds={isUsingMockData?[]:savedIds}
+            viewedIds={isUsingMockData?[]:viewedIds}
+            searches={isUsingMockData?[]:searches}
+            suggestions={[]}
             user={auth.user}
             displayName={displayNameFor(auth.user)}
             authConfigured={auth.configured}
