@@ -203,6 +203,7 @@ export default function Home() {
             savedIds={savedIds}
             onToggleSave={toggleSave}
             onPlayed={countPlay}
+            onWatch={(id,seconds,duration)=>{try{const stats=JSON.parse(localStorage.getItem("radar-watch-v1")||"{}");const x=stats[id]||{n:0,s:0,r:0};stats[id]={n:x.n+1,s:x.s+Math.min(seconds,30),r:x.r+Math.min(1,seconds/duration)};localStorage.setItem("radar-watch-v1",JSON.stringify(stats));}catch{}}}
             onOpenMeme={(meme) => openMeme(meme, "feed")}
           />
         )}
