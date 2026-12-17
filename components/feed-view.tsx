@@ -83,20 +83,25 @@ function FeedCard({
   onToggleSave: () => void;
   onOpen: () => void;
 }) {
-  const embedSrc = item.youtubeVideoId
-    ? `https://www.youtube.com/embed/${item.youtubeVideoId}?autoplay=1&mute=${muted ? 1 : 0}&playsinline=1&controls=0&rel=0${item.youtubeTimestamp ? `&start=${timestampToSeconds(item.youtubeTimestamp)}` : ""}`
+  const videoId = [item.youtubeVideoId, youtubeId(item.mediaUrl), youtubeId(item.sourceUrl)].find(v=>v&&/^[\w-]{11}$/.test(v));
+  const directVideo = [item.mediaUrl,item.sourceUrl].find(v=>/^https:\/\//i.test(v)&&/\.(mp4|webm|ogg)(?:[?#]|$)/i.test(v));
+  const embedSrc = videoId
+    ? `https://www.youtube.com/embed/${videoId}?autoplay=1&loop=1&playlist=${videoId}&mute=${muted ? 1 : 0}&playsinline=1&controls=0&rel=0${item.youtubeTimestamp ? `&start=${timestampToSeconds(item.youtubeTimestamp)}` : ""}`
     : "";
 
   return (
     <article className="feed-card">
-      {active && item.mediaType === "video" && embedSrc ? (
+      {active && embedSrc ? (
         <iframe
           className="feed-video"
           src={embedSrc}
           title={meme.title}
           allow="autoplay; encrypted-media; picture-in-picture"
+          referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
         />
+      ) : active && directVideo ? (
+        <video className="feed-video direct-video" src={directVideo} autoPlay muted={muted} playsInline loop controls preload="metadata" />
       ) : (
         <SafeImage src={item.thumbnailUrl} label={meme.title} loading={active ? "eager" : "lazy"} />
       )}
@@ -106,7 +111,7 @@ function FeedCard({
       <div className="feed-info">
         <span className="badge hot">{labelForTrend(item.trendStatus)}</span>
         <h2>{meme.title}</h2>
-        <p>{item.shortCaption || meme.shortDescription}</p>
+        <p>{item.shortCaption || meme.shortDescription}</p>{(videoId||directVideo)&&<a className="feed-source-link" href={videoId?"https://www.youtube.com/watch?v="+videoId:directVideo} target="_blank" rel="noreferrer">원본 영상 열기 ↗</a>}
         <button className="primary-btn" type="button" onClick={onOpen}>
           자세히 보기
         </button>
@@ -133,3 +138,5 @@ function timestampToSeconds(timestamp: string) {
   if (parts.some(Number.isNaN)) return 0;
   return parts.reduce((total, part) => total * 60 + part, 0);
 }
+
+function youtubeId(value:string){try{const u=new URL(value);const h=u.hostname.toLowerCase();const p=u.pathname.split("/").filter(Boolean);if(h==="youtu.be")return p[0];if(["youtube.com","www.youtube.com","m.youtube.com","www.youtube-nocookie.com"].includes(h))return u.searchParams.get("v")||(["shorts","embed","live"].includes(p[0])?p[1]:null);return null;}catch{return null;}}
