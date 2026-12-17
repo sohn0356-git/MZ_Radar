@@ -1,4 +1,4 @@
-const CACHE_NAME = "mz-radar-shell-v7";
+const CACHE_NAME = "mz-radar-shell-v8";
 const SCOPE_PATH = new URL(self.registration.scope).pathname.replace(/\/$/, "");
 const withScope = (path) => `${SCOPE_PATH}${path}`;
 const APP_SHELL = [withScope("/"), withScope("/manifest.webmanifest"), withScope("/icons/icon.svg")];
