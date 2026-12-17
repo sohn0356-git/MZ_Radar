@@ -32,7 +32,7 @@ export function SearchView({
   onSuggestMeme: (input: MemeSuggestionInput) => Promise<"local" | "remote">;
 }) {
   const [updateOpen, setUpdateOpen] = useState(false);
-  useEffect(() => { if (localStorage.getItem("radar-release") !== "2026-12-17-quiz-tab-tab") setUpdateOpen(true); }, []);
+  useEffect(() => { if (localStorage.getItem("radar-release") !== "2026-12-17-gallery") setUpdateOpen(true); }, []);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const [showSuggest, setShowSuggest] = useState(false);
@@ -42,7 +42,7 @@ export function SearchView({
     () => Array.from(new Set(memes.flatMap((meme) => meme.categories))).sort(),
     [memes]
   );
-  const results = useMemo(() => searchMemes(memes, query, category), [memes, query, category]);
+  const results = useMemo(() => searchMemes(memes.filter(m => !query.trim() || [m.title,m.meaning,m.shortDescription,...m.aliases,...m.categories].some(v=>normalize(v||"").includes(normalize(query)))), query, category), [memes, query, category]);
   const suggestions = useMemo(() => buildSuggestions(memes, query).slice(0, 8), [memes, query]);
 
   useEffect(() => {
@@ -64,9 +64,8 @@ export function SearchView({
   }
 
   return (
-    <section>
-      {updateOpen && <aside className="radar-update" role="status"><div><b>NEW · 업데이트 소식</b><p>하단 밈 테스트 탭이 새로 생겼어요!</p></div><button type="button" onClick={() => {localStorage.setItem("radar-release","2026-12-17-quiz");setUpdateOpen(false);}}>확인</button></aside>}
-      {!query && <header className="radar-edition"><span>THE INTERNET, DECODED.</span><h2>요즘 뭐가<br/>유행이지?</h2><p>밈부터 유행어까지, 맥락을 발견하세요.</p><small>{memes.length}개 콘텐츠 · 밈 아카이브</small></header>}
+    <section className="gallery-page">
+      {updateOpen && <aside className="radar-update" role="status"><div><b>NEW · 업데이트 소식</b><p>썸네일 중심의 밈 탐색 화면이 추가됐어요!</p></div><button type="button" onClick={() => {localStorage.setItem("radar-release","2026-12-17-gallery");setUpdateOpen(false);}}>확인</button></aside>}
       <div className="search-stage">
         <label className="search-box">
           <Search size={22} />
@@ -120,16 +119,6 @@ export function SearchView({
         <button className="add-meme-btn" type="button" onClick={() => setShowSuggest(true)}>
           새 밈 제안하기
         </button>
-      )}
-      {!query && (
-        <div className="discovery-strip">
-          {[...memes].sort((a,b) => b.originDate.localeCompare(a.originDate)).slice(0, 6).map((meme) => (
-            <button className="trend-tile" key={meme.id} type="button" onClick={() => onSelectMeme(meme)}>
-              <SafeImage src={meme.thumbnailUrl} label={meme.title} />
-              <span>{meme.title}</span>
-            </button>
-          ))}
-        </div>
       )}
       {loading && <p className="muted">밈 데이터를 불러오는 중입니다...</p>}
       {!loading && !results.length && <p className="muted">맞는 밈을 찾지 못했습니다.</p>}
