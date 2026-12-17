@@ -203,7 +203,7 @@ export default function Home() {
           />
         )}
       </main>
-      <BottomNav active={tab} onChange={setTab} />
+      <div className={tab==="feed"?"shorts-nav-overlay":undefined}><BottomNav active={tab} onChange={setTab} /></div>
       {loadingData && <div className="radar-loading" role="status" aria-live="polite"><div className="loading-radar" aria-hidden="true"/><strong>Meme Radar</strong><p>밈 데이터를 불러오는 중</p><div className="loading-track" role="progressbar" aria-label="데이터 로딩"><span/></div><small>잠시만 기다려 주세요.</small></div>}
     </>
   );
