@@ -1409,3 +1409,35 @@ button:focus-visible,[role=button]:focus-visible{outline:3px solid var(--brand);
 .radar-update{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#eee9ff;color:#33206e;border-radius:16px;padding:14px;margin-bottom:12px}.radar-update p{margin:4px 0 0;font-size:13px}.radar-update button{border:0;border-radius:12px;padding:10px;background:#6246ea;color:white}.radar-quiz-banner{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;border:0;border-radius:20px;background:#e9ff83;color:#20251a;padding:20px;margin-bottom:16px;text-align:left}.radar-quiz-banner span{font-size:11px;font-weight:800;letter-spacing:2px}.radar-quiz-banner strong{font-size:24px;letter-spacing:-1px}.radar-quiz-banner small{font-weight:700}.radar-quiz{max-height:85dvh;overflow:auto;display:flex;flex-direction:column;gap:12px}.radar-quiz progress{width:100%;accent-color:#6246ea}.quiz-option{border:1px solid #d9d5e5;background:#fff;color:#211b40;border-radius:14px;padding:15px;text-align:left;font-weight:700}.quiz-option.correct{background:#dcfce7;border-color:#15803d}.quiz-option.wrong{background:#fee2e2;border-color:#b91c1c}.quiz-result{text-align:center;padding:28px 12px;background:#eee9ff;border-radius:20px;color:#211b40}.quiz-result strong{font-size:48px}
 
 .bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}.bottom-nav .nav-item{flex:1;min-width:0}.quiz-page{padding:4px 0 24px}.quiz-top{display:flex;justify-content:space-between;align-items:center;margin:10px 0 16px;font-size:12px;letter-spacing:2px}.quiz-cover{position:relative;overflow:hidden;background:#25194b;color:white;border-radius:28px;padding:26px;min-height:320px;isolation:isolate}.quiz-cover>span{font-size:11px;letter-spacing:2px;color:#d7ff74;font-weight:800}.quiz-cover h1{font-size:76px;line-height:.95;letter-spacing:-6px;margin:30px 0 20px;color:white}.quiz-orb{position:absolute;right:-25px;top:40px;color:#d7ff74;font-size:200px;line-height:1;transform:rotate(-15deg);z-index:-1}.quiz-cover p{max-width:210px;line-height:1.6}.quiz-start{width:100%;background:#d7ff74;color:#201a32;border:0;border-radius:18px;padding:19px;font-size:18px;font-weight:900;margin:16px 0;box-shadow:0 4px 0 #a3c64c}.quiz-start:disabled{opacity:.5}.quiz-ranks{padding:18px;border:1px solid #ded9e9;border-radius:20px;font-size:12px}.quiz-inline{max-height:none;overflow:visible;padding:8px 0}.quiz-inline h2{font-size:26px;letter-spacing:-1px}.quiz-inline>p{font-size:18px;line-height:1.65}.quiz-inline .quiz-option{min-height:64px;font-size:16px;box-shadow:0 3px 0 #e0dbea}.quiz-inline .quiz-result{padding:48px 16px;background:#25194b;color:white}.quiz-inline .quiz-result strong{color:#d7ff74;font-size:76px}
+
+/* Radar editorial identity — shared across all four tabs */
+:root{--bg:#f0edf7;--ink:#211b40;--muted:#716789;--soft:#e9e3f5;--line:#dcd4ed;--panel:#faf8ff;--brand:#6246ea;--brand-strong:#4932a6;--hot:#a74479;--gold:#a38be9;--shadow:0 12px 32px #211b4010}
+.app-shell{background:var(--bg)}
+.topbar{background:#211b40!important;color:#fff;border-radius:0 0 24px 24px;padding:16px 18px!important;isolation:isolate;overflow:hidden}
+.topbar:after,.quiz-cover:after,.feed-empty:after,.profile-hero:after,.trend-tile:after,.meme-card:after{content:"";position:absolute;width:220px;height:220px;right:-95px;top:-75px;border-radius:50%;background:repeating-radial-gradient(circle,#b6a4ff 0 1px,transparent 2px 24px);opacity:.27;pointer-events:none;z-index:-1}
+.topbar .eyebrow{color:#c9bcff}.topbar h1{color:white;font-weight:900;letter-spacing:-1.2px}
+.radar-edition{box-shadow:0 10px 28px #211b4020}
+.search-box,.suggestions-panel{background:#faf8ff!important;border-color:#dcd4ed;color:#4932a6;box-shadow:0 8px 24px #211b400b}
+.chip{background:#faf8ff;color:#655780;border-color:#dcd4ed}.chip.active{background:#211b40!important;color:#fff!important;border-color:#211b40}
+.section-title{font-weight:900;letter-spacing:-.7px;color:#211b40}
+.trend-tile,.meme-card,.profile-hero,.feed-empty,.quiz-cover{position:relative;isolation:isolate;overflow:hidden;background:#211b40!important;color:#fff!important;border:1px solid #382d60}
+.trend-tile:nth-child(even),.meme-card:nth-child(even){background:#34265d!important}
+.meme-card{border-radius:22px!important;box-shadow:0 8px 20px #211b4014;padding:12px!important}
+.meme-card .card-head h3,.meme-card .card-copy h3{color:#fff;font-weight:900;letter-spacing:-.45px}
+.meme-card .card-copy p,.meme-card .muted{color:#ded5f5!important}
+.meme-card .badge{background:#ffffff18;color:#e9e0ff;border-color:#ffffff20}
+.meme-card .icon-btn{background:#ffffff18;color:#fff;border-color:#ffffff30}
+.meme-card .thumb{background:#ffffff12}.trend-tile img[src$="icon.svg"]{opacity:.14;object-fit:contain}
+.detail-section,.profile-panel,.quiz-ranks{background:#faf8ff!important;border-color:#dcd4ed;border-radius:22px!important;box-shadow:0 6px 18px #211b4008}
+.detail-section h3,.profile-panel h2{color:#211b40;font-weight:900;letter-spacing:-.4px}
+.detail-section p{color:#493d62}.example,.context-item,.reference-panel{background:#eee9f8!important;color:#211b40}
+.profile-hero{padding:20px;border-radius:24px}.profile-hero h2,.profile-hero h3{color:#fff}.profile-hero p,.profile-hero .muted{color:#ded5f5!important}
+.avatar{background:#6246ea;color:white}.feed-empty p{color:#ded5f5!important}
+.quiz-cover{background:#211b40!important}.quiz-cover>span,.quiz-cover small{color:#c9bcff}.quiz-orb{color:#b6a4ff;opacity:.23}
+.quiz-start,.primary-btn{background:#6246ea!important;color:#fff!important;box-shadow:none}.quiz-inline progress{accent-color:#6246ea}
+.quiz-inline .quiz-result{background:#211b40!important}.quiz-inline .quiz-result strong{color:#c9bcff}
+.quiz-option{background:#faf8ff;border-color:#dcd4ed;color:#211b40}.quiz-option.correct{background:#dcfce7;color:#14532d}.quiz-option.wrong{background:#fee2e2;color:#991b1b}
+.bottom-nav{background:#211b40f5!important;border:1px solid #49396d!important;box-shadow:0 10px 32px #211b4030!important}
+.bottom-nav .nav-item{color:#c9bcdf!important}.bottom-nav .nav-item.active{background:#493876!important;color:#fff!important}
+.radar-update{background:#e6def7;color:#4932a6}.radar-update button{background:#211b40}
+.suggest-sheet{background:#faf8ff!important;color:#211b40}.suggest-sheet input,.suggest-sheet textarea{background:#fff;border-color:#dcd4ed;color:#211b40}
