@@ -175,5 +175,50 @@ export const curatedVideos = [
     "channel": "Judah Bennett",
     "source": "https://fomo.place/posts/youtube-trending-shorts-20261212/",
     "region": "global"
+  },
+  {
+    "id": "issaac-toast-pov-unit",
+    "title": "이삭토스트 알바생의 새 단위",
+    "date": "2026-12-17",
+    "description": "이삭토스트 알바생 시점 영상에서 나온 표현을 짚는 군림보의 반응 쇼츠.",
+    "url": "https://www.youtube.com/shorts/IE59nich7-E",
+    "videoId": "IE59nich7-E",
+    "channel": "군림보",
+    "source": "https://www.youtube.com/watch?v=IE59nich7-E",
+    "region": "kr"
+  },
+  {
+    "id": "chuu-hina-siyeon-christmas-tree",
+    "title": "츄의 크리스마스 트리 챌린지",
+    "date": "2026-12-16",
+    "description": "츄가 히나·시연과 함께 ‘Christmas Tree’에 맞춰 트리 포즈를 만드는 공식 쇼츠.",
+    "url": "https://www.youtube.com/shorts/PHWig7Or_oI",
+    "videoId": "PHWig7Or_oI",
+    "channel": "CHUU",
+    "source": "https://luckyvicky.moamoang.co.kr/trends/chuu-christmas-tree/",
+    "region": "kr"
+  },
+  {
+    "id": "uyen-weak-passport",
+    "title": "약한 여권을 원한다고?",
+    "date": "2026-12-16",
+    "description": "국제 커플을 둘러싼 여권 농담을 뒤집은 우옌 닌의 상황극 쇼츠.",
+    "url": "https://www.youtube.com/shorts/D7WM8N0aUd8",
+    "videoId": "D7WM8N0aUd8",
+    "channel": "Uyen Ninh",
+    "source": "https://viralshooter.com/v/D7WM8N0aUd8",
+    "region": "global"
+  },
+  {
+    "id": "huss-huss-pkxd",
+    "title": "후스 후스 후스",
+    "date": "2026-12-16",
+    "description": "‘Huss Huss Huss’ 구호와 동작을 PK XD 캐릭터로 재현한 쇼츠.",
+    "url": "https://www.youtube.com/shorts/Y65v71menbE",
+    "videoId": "Y65v71menbE",
+    "channel": "SAYAN XD",
+    "source": "https://newengen.com/insights/tiktok-trends/",
+    "region": "global"
   }
 ];
+// Editorial batch 2026-12-18 KST
