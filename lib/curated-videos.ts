@@ -219,6 +219,51 @@ export const curatedVideos = [
     "channel": "SAYAN XD",
     "source": "https://newengen.com/insights/tiktok-trends/",
     "region": "global"
+  },
+  {
+    "id": "haru-haru-run",
+    "title": "하루하루 달리기 챌린지",
+    "date": "2026-12-17",
+    "description": "빅뱅 ‘하루하루’에 맞춰 뒤도 안 돌아보고 달리는 챌린지. 티빙 ‘대탈출’ 버전.",
+    "url": "https://www.youtube.com/shorts/30kGNOP2B5k",
+    "videoId": "30kGNOP2B5k",
+    "channel": "TVING 티빙",
+    "source": "https://www.youtube.com/watch?v=30kGNOP2B5k",
+    "region": "kr"
+  },
+  {
+    "id": "enha-village-chief",
+    "title": "이 마을에서는 엔하이픈이 이장님임",
+    "date": "2026-12-12",
+    "description": "가상의 마을에서 최애가 이장님이라면 어떨지 상상하는 밈. 정작소의 엔하이픈 버전.",
+    "url": "https://www.youtube.com/shorts/Z6AxORuv-Y8",
+    "videoId": "Z6AxORuv-Y8",
+    "channel": "정작소",
+    "source": "https://www.youtube.com/watch?v=Z6AxORuv-Y8",
+    "region": "kr"
+  },
+  {
+    "id": "airport-ugly-outfit-swap",
+    "title": "공항에서 최악의 옷 바꿔 입기",
+    "date": "2026-12-17",
+    "description": "공항에서 서로에게 고른 엉뚱한 옷을 바꿔 입는 Brotherofcolor의 코미디 쇼츠.",
+    "url": "https://www.youtube.com/shorts/LFjwIjW_5EU",
+    "videoId": "LFjwIjW_5EU",
+    "channel": "Brotherofcolor",
+    "source": "https://www.youtube.com/watch?v=LFjwIjW_5EU",
+    "region": "global"
+  },
+  {
+    "id": "christmas-then-now-brothers",
+    "title": "어릴 때 크리스마스 vs 지금",
+    "date": "2026-12-16",
+    "description": "어렸을 때와 지금의 크리스마스를 대비한 존슨 형제의 POV 쇼츠.",
+    "url": "https://www.youtube.com/shorts/FTt0t54Dzt8",
+    "videoId": "FTt0t54Dzt8",
+    "channel": "The Johnson Brothers",
+    "source": "https://www.youtube.com/watch?v=FTt0t54Dzt8",
+    "region": "global"
   }
 ];
 // Editorial batch 2026-12-18 KST
+// Editorial batch 2026-12-19 KST
