@@ -263,7 +263,52 @@ export const curatedVideos = [
     "channel": "The Johnson Brothers",
     "source": "https://www.youtube.com/watch?v=FTt0t54Dzt8",
     "region": "global"
+  },
+  {
+    "id": "boompala-intro-chaewon",
+    "title": "붐팔라 인트로 챌린지",
+    "date": "2026-12-17",
+    "description": "명상하듯 눈을 감았다가 살짝 뜨는 ‘BOOMPALA’ 인트로 안무. 김채원의 공식 영상.",
+    "url": "https://www.youtube.com/shorts/RGERWQC-V5M",
+    "videoId": "RGERWQC-V5M",
+    "channel": "LE SSERAFIM",
+    "source": "https://www.youtube.com/watch?v=RGERWQC-V5M",
+    "region": "kr"
+  },
+  {
+    "id": "cortis-reach-the-hat",
+    "title": "코르티스의 산타 모자 미션",
+    "date": "2026-12-18",
+    "description": "문 위의 산타 모자에 닿으려고 점프하는 코르티스의 공식 쇼츠.",
+    "url": "https://www.youtube.com/shorts/bxY56v4is88",
+    "videoId": "bxY56v4is88",
+    "channel": "CORTIS",
+    "source": "https://www.youtube.com/watch?v=bxY56v4is88",
+    "region": "kr"
+  },
+  {
+    "id": "home-alone-siren-song",
+    "title": "사이렌도 노래인 줄 알 때",
+    "date": "2026-12-17",
+    "description": "차 안에서 사이렌 소리까지 노래의 일부로 착각하는 장면을 붙인 ‘나 홀로 집에’ 패러디 쇼츠.",
+    "url": "https://www.youtube.com/shorts/a-ujJUb9Z2M",
+    "videoId": "a-ujJUb9Z2M",
+    "channel": "Rinaaabit",
+    "source": "https://www.youtube.com/watch?v=a-ujJUb9Z2M",
+    "region": "global"
+  },
+  {
+    "id": "generational-lock-in-class",
+    "title": "수업 중 선생님이 잠들었을 때",
+    "date": "2026-12-18",
+    "description": "수업 도중 선생님이 잠드는 장면을 ‘Generational lock in’이라는 말로 받아친 밈 쇼츠.",
+    "url": "https://www.youtube.com/shorts/FRPzos4159I",
+    "videoId": "FRPzos4159I",
+    "channel": "GKShortzzz",
+    "source": "https://www.youtube.com/watch?v=FRPzos4159I",
+    "region": "global"
   }
 ];
 // Editorial batch 2026-12-18 KST
 // Editorial batch 2026-12-19 KST
+// Editorial batch 2026-12-20 KST
