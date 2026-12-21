@@ -351,9 +351,54 @@ export const curatedVideos = [
     "channel": "RoRo Shreds",
     "source": "https://www.youtube.com/watch?v=NhHw5pcT9nc",
     "region": "global"
+  },
+  {
+    "id": "google-search-head-bob",
+    "title": "구글 검색창으로 고개 까딱 밈 만들기",
+    "date": "2026-12-20",
+    "description": "구글 검색으로 ‘고개 까딱’ 편집 밈을 만드는 방법을 소개하는 요즘밈의 대표 쇼츠.",
+    "url": "https://www.youtube.com/shorts/KamJjlCesEo",
+    "videoId": "KamJjlCesEo",
+    "channel": "요즘밈",
+    "source": "https://www.youtube.com/watch?v=KamJjlCesEo",
+    "region": "kr"
+  },
+  {
+    "id": "phoebe-camellya-costume-loop",
+    "title": "카멜탈에서 못 벗어나는 페비",
+    "date": "2026-12-15",
+    "description": "명조의 페비와 카멜리아를 소재로, 카멜탈에서 벗어나지 못하는 상황을 그린 팬 쇼츠.",
+    "url": "https://www.youtube.com/shorts/tgkgt2AeWZ8",
+    "videoId": "tgkgt2AeWZ8",
+    "channel": "카르띠띠",
+    "source": "https://www.youtube.com/watch?v=tgkgt2AeWZ8",
+    "region": "kr"
+  },
+  {
+    "id": "meowmeow-family-singing-contest",
+    "title": "고양이 가족의 노래자랑",
+    "date": "2026-12-20",
+    "description": "가족끼리 벌이는 노래 대결을 고양이 캐릭터로 표현한 MeowMeow POV의 23화.",
+    "url": "https://www.youtube.com/shorts/e3AfOQxA8sk",
+    "videoId": "e3AfOQxA8sk",
+    "channel": "MeowMeow POV",
+    "source": "https://www.youtube.com/watch?v=e3AfOQxA8sk",
+    "region": "global"
+  },
+  {
+    "id": "mario-christmas-shopping-2026",
+    "title": "2026년 크리스마스 쇼핑",
+    "date": "2026-12-18",
+    "description": "크리스마스 선물 쇼핑을 소재로 한 Mariofilmscomedy의 연말 상황극.",
+    "url": "https://www.youtube.com/shorts/eVCxNIZN91g",
+    "videoId": "eVCxNIZN91g",
+    "channel": "Mariofilmscomedy",
+    "source": "https://www.youtube.com/watch?v=eVCxNIZN91g",
+    "region": "global"
   }
 ];
 // Editorial batch 2026-12-18 KST
 // Editorial batch 2026-12-19 KST
 // Editorial batch 2026-12-20 KST
 // Editorial batch 2026-12-21 KST
+// Editorial batch 2026-12-22 KST
