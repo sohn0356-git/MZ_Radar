@@ -307,8 +307,53 @@ export const curatedVideos = [
     "channel": "GKShortzzz",
     "source": "https://www.youtube.com/watch?v=FRPzos4159I",
     "region": "global"
+  },
+  {
+    "id": "flirty-neon-part-time",
+    "title": "알바생들이 추는 NEON 챌린지",
+    "date": "2026-12-16",
+    "description": "알바생 상황극에 A2O LITE ‘NEON’ 안무를 붙인 플러티의 댄스 커버.",
+    "url": "https://www.youtube.com/shorts/gfnHKzSMN14",
+    "videoId": "gfnHKzSMN14",
+    "channel": "플러티 [FLIRTY]",
+    "source": "https://www.youtube.com/watch?v=gfnHKzSMN14",
+    "region": "kr"
+  },
+  {
+    "id": "marathon-bongju-pace",
+    "title": "이봉주 페이스로 달려보면",
+    "date": "2026-12-14",
+    "description": "이봉주의 마라톤 평균 속도에 일반인과 운동인들이 도전하는 모습을 비교한 편집 쇼츠.",
+    "url": "https://www.youtube.com/shorts/PA2ecZQtMqM",
+    "videoId": "PA2ecZQtMqM",
+    "channel": "빨리타",
+    "source": "https://www.youtube.com/watch?v=PA2ecZQtMqM",
+    "region": "kr"
+  },
+  {
+    "id": "jasmin-james-first-last-take",
+    "title": "첫 촬영과 마지막 촬영의 차이",
+    "date": "2026-12-19",
+    "description": "재스민과 제임스가 색종이 조각을 쏟는 장면의 첫 테이크와 마지막 테이크를 비교한 NG 영상.",
+    "url": "https://www.youtube.com/shorts/zviad-iGjH4",
+    "videoId": "zviad-iGjH4",
+    "channel": "Jasmin and James",
+    "source": "https://www.youtube.com/watch?v=zviad-iGjH4",
+    "region": "global"
+  },
+  {
+    "id": "roroshreds-tiny-bike-wizard",
+    "title": "자전거 앞자리에 탄 꼬마 마법사",
+    "date": "2026-12-17",
+    "description": "산악자전거 앞자리에 탄 아이가 나뭇가지를 지팡이처럼 들자 해리 포터라고 묻는 가족 쇼츠.",
+    "url": "https://www.youtube.com/shorts/NhHw5pcT9nc",
+    "videoId": "NhHw5pcT9nc",
+    "channel": "RoRo Shreds",
+    "source": "https://www.youtube.com/watch?v=NhHw5pcT9nc",
+    "region": "global"
   }
 ];
 // Editorial batch 2026-12-18 KST
 // Editorial batch 2026-12-19 KST
 // Editorial batch 2026-12-20 KST
+// Editorial batch 2026-12-21 KST
