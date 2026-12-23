@@ -395,6 +395,50 @@ export const curatedVideos = [
     "channel": "Mariofilmscomedy",
     "source": "https://www.youtube.com/watch?v=eVCxNIZN91g",
     "region": "global"
+  },
+  {
+    "id": "sunba-birthday-guess",
+    "title": "내 생일 맞힐 수 있을 것 같아?",
+    "date": "2026-12-22",
+    "description": "생일을 맞혀 보라는 질문을 소재로 한 선바의 짧은 코미디 영상.",
+    "videoId": "Esv4wKf9qFs",
+    "channel": "SUNBA선바",
+    "region": "kr",
+    "url": "https://www.youtube.com/shorts/Esv4wKf9qFs",
+    "source": "https://www.youtube.com/watch?v=Esv4wKf9qFs"
+  },
+  {
+    "id": "daud-kim-winter-problems",
+    "title": "겨울에 겪는 고충",
+    "date": "2026-12-19",
+    "description": "겨울철에 겪는 상황을 웃음으로 표현한 다우드 킴의 공감 쇼츠.",
+    "videoId": "G406yLkhnwo",
+    "channel": "Daud Kim",
+    "region": "kr",
+    "url": "https://www.youtube.com/shorts/G406yLkhnwo",
+    "source": "https://www.youtube.com/watch?v=G406yLkhnwo"
+  },
+  {
+    "id": "johnsons-friend-group-glue",
+    "title": "내가 친구들 모임의 중심인 줄 알았을 때",
+    "date": "2026-12-18",
+    "description": "친구 모임을 자신이 이끌고 있다고 생각하는 상황을 소재로 한 존슨 형제의 코미디.",
+    "videoId": "LQisbDBb1Ac",
+    "channel": "The Johnson Brothers",
+    "region": "global",
+    "url": "https://www.youtube.com/shorts/LQisbDBb1Ac",
+    "source": "https://www.youtube.com/watch?v=LQisbDBb1Ac"
+  },
+  {
+    "id": "every-kahoot-ever",
+    "title": "카훗 퀴즈 할 때 꼭 있는 상황",
+    "date": "2026-12-20",
+    "description": "교실에서 즐기는 카훗 퀴즈의 익숙한 상황을 소재로 한 공감 쇼츠.",
+    "videoId": "AvT8QQs_tDk",
+    "channel": "GarrettTheCarrot",
+    "region": "global",
+    "url": "https://www.youtube.com/shorts/AvT8QQs_tDk",
+    "source": "https://www.youtube.com/watch?v=AvT8QQs_tDk"
   }
 ];
 // Editorial batch 2026-12-18 KST
@@ -402,3 +446,4 @@ export const curatedVideos = [
 // Editorial batch 2026-12-20 KST
 // Editorial batch 2026-12-21 KST
 // Editorial batch 2026-12-22 KST
+// Editorial batch 2026-12-23 KST
