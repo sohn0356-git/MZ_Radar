@@ -439,6 +439,50 @@ export const curatedVideos = [
     "region": "global",
     "url": "https://www.youtube.com/shorts/AvT8QQs_tDk",
     "source": "https://www.youtube.com/watch?v=AvT8QQs_tDk"
+  },
+  {
+    "id": "connected-straws-office-cat",
+    "title": "빨대 두 개를 꽂아 달랬더니",
+    "date": "2026-12-22",
+    "description": "빨대 두 개를 하나로 이어서 문제를 해결했다는 직장인 고양이 상황극.",
+    "videoId": "-PZifHV8igI",
+    "channel": "문제해결 김대리",
+    "region": "kr",
+    "url": "https://www.youtube.com/shorts/-PZifHV8igI",
+    "source": "https://www.youtube.com/watch?v=-PZifHV8igI"
+  },
+  {
+    "id": "harley-quinn-expression-dance",
+    "title": "할리퀸 표정댄스",
+    "date": "2026-12-19",
+    "description": "할리퀸 분장과 음악에 맞춘 표정 연기를 결합한 댄스 챌린지.",
+    "videoId": "Ee2Cl72CtiI",
+    "channel": "춤추는채린",
+    "region": "kr",
+    "url": "https://www.youtube.com/shorts/Ee2Cl72CtiI",
+    "source": "https://www.youtube.com/watch?v=Ee2Cl72CtiI"
+  },
+  {
+    "id": "big-jolly-jolly-dance",
+    "title": "빅 졸리 졸리 댄스",
+    "date": "2026-12-21",
+    "description": "Big Jolly Jolly 음악에 맞춰 추는 크리스마스 댄스 챌린지.",
+    "videoId": "hSHetwteNok",
+    "channel": "Jasper Boyz",
+    "region": "global",
+    "url": "https://www.youtube.com/shorts/hSHetwteNok",
+    "source": "https://www.youtube.com/watch?v=hSHetwteNok"
+  },
+  {
+    "id": "tiny-present-grandpa-imitation",
+    "title": "할아버지처럼 무거운 선물 들기",
+    "date": "2026-12-20",
+    "description": "작은 선물 상자를 들고도 할아버지의 힘겨운 몸짓을 따라 하는 연말 코미디.",
+    "videoId": "5_HtxAZZyas",
+    "channel": "Sweet & Salty Seniors",
+    "region": "global",
+    "url": "https://www.youtube.com/shorts/5_HtxAZZyas",
+    "source": "https://www.youtube.com/watch?v=5_HtxAZZyas"
   }
 ];
 // Editorial batch 2026-12-18 KST
@@ -447,3 +491,4 @@ export const curatedVideos = [
 // Editorial batch 2026-12-21 KST
 // Editorial batch 2026-12-22 KST
 // Editorial batch 2026-12-23 KST
+// Editorial batch 2026-12-24 KST
