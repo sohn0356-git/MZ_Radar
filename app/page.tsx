@@ -231,7 +231,7 @@ export default function Home() {
       <div className={tab==="feed"?"shorts-nav-overlay":undefined}><BottomNav active={tab} onChange={setTab} /></div>
       {loadingData && (
         <div className="radar-loading brand-loading" role="status" aria-live="polite">
-          <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/icons/radar-chat-v2.svg`} width={112} height={112} alt="" />
+          <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/icons/radar-v3.svg`} width={112} height={112} alt="" />
           <strong>Meme Radar</strong>
           <div className="brand-load-signal" aria-hidden="true"><i/><i/><i/></div>
           <p>밈을 불러오는 중</p>
