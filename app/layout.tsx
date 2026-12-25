@@ -17,11 +17,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: `${basePath}/icons/radar-chat-v2.svg`, type: "image/svg+xml", sizes: "any" },
-      { url: `${basePath}/icons/radar-chat-v2-192.png`, type: "image/png", sizes: "192x192" },
-      { url: `${basePath}/icons/radar-chat-v2-512.png`, type: "image/png", sizes: "512x512" }
+      { url: `${basePath}/icons/radar-v3.svg`, type: "image/svg+xml", sizes: "any" },
+      { url: `${basePath}/icons/radar-v3-192.png`, type: "image/png", sizes: "192x192" },
+      { url: `${basePath}/icons/radar-v3-512.png`, type: "image/png", sizes: "512x512" }
     ],
-    apple: [{ url: `${basePath}/icons/radar-chat-v2-192.png`, sizes: "192x192" }]
+    apple: [{ url: `${basePath}/icons/radar-v3-192.png`, sizes: "192x192" }]
   }
 };
 
