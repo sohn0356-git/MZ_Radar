@@ -6,9 +6,9 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   const scope = `${basePath || ""}/`;
-  const iconSvg = `${basePath}/icons/radar-chat-v2.svg`;
-  const icon192 = `${basePath}/icons/radar-chat-v2-192.png`;
-  const icon512 = `${basePath}/icons/radar-chat-v2-512.png`;
+  const iconSvg = `${basePath}/icons/radar-v3.svg`;
+  const icon192 = `${basePath}/icons/radar-v3-192.png`;
+  const icon512 = `${basePath}/icons/radar-v3-512.png`;
 
   return {
     name: "Meme Radar",
