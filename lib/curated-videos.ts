@@ -483,6 +483,50 @@ export const curatedVideos = [
     "region": "global",
     "url": "https://www.youtube.com/shorts/5_HtxAZZyas",
     "source": "https://www.youtube.com/watch?v=5_HtxAZZyas"
+  },
+  {
+    "id": "doomsday-current-parody",
+    "title": "어벤져스 둠스데이 현 상황",
+    "date": "2026-12-20",
+    "description": "어벤져스 둠스데이의 현재 상황을 짧은 코미디로 표현한 패러디 쇼츠.",
+    "videoId": "oHx6DjCxDW8",
+    "channel": "알러지원숭이",
+    "region": "kr",
+    "url": "https://www.youtube.com/shorts/oHx6DjCxDW8",
+    "source": "https://www.youtube.com/watch?v=oHx6DjCxDW8"
+  },
+  {
+    "id": "midnight-dad-priority",
+    "title": "한밤중에 깬 아빠의 황당한 행동",
+    "date": "2026-12-20",
+    "description": "잠에서 깬 아빠가 아기를 먼저 챙길 줄 알았지만 엄마부터 챙기는 가족 상황극 애니메이션.",
+    "videoId": "2xD7VuqJ2xo",
+    "channel": "꿍칫",
+    "region": "kr",
+    "url": "https://www.youtube.com/shorts/2xD7VuqJ2xo",
+    "source": "https://www.youtube.com/watch?v=2xD7VuqJ2xo"
+  },
+  {
+    "id": "perfect-circle-drawing",
+    "title": "완벽한 동그라미 그리기 챌린지",
+    "date": "2026-12-21",
+    "description": "손으로 완벽한 원을 그려 보려는 드로잉 도전 쇼츠.",
+    "videoId": "BQZ1M3av1lU",
+    "channel": "Manco Tattoo",
+    "region": "global",
+    "url": "https://www.youtube.com/shorts/BQZ1M3av1lU",
+    "source": "https://www.youtube.com/watch?v=BQZ1M3av1lU"
+  },
+  {
+    "id": "careful-peeker-paper-ripper",
+    "title": "몰래 선물 엿보기 vs 포장 뜯기",
+    "date": "2026-12-18",
+    "description": "크리스마스 선물을 조심스럽게 엿보는 오빠와 단번에 포장을 뜯는 동생의 가족 코미디.",
+    "videoId": "QAuQv2xu0vs",
+    "channel": "Tenderwick",
+    "region": "global",
+    "url": "https://www.youtube.com/shorts/QAuQv2xu0vs",
+    "source": "https://www.youtube.com/watch?v=QAuQv2xu0vs"
   }
 ];
 // Editorial batch 2026-12-18 KST
@@ -492,3 +536,4 @@ export const curatedVideos = [
 // Editorial batch 2026-12-22 KST
 // Editorial batch 2026-12-23 KST
 // Editorial batch 2026-12-24 KST
+// Editorial batch 2026-12-25 KST
