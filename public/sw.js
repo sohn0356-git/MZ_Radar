@@ -1,7 +1,7 @@
 const CACHE_NAME = "mz-radar-shell-v9";
 const SCOPE_PATH = new URL(self.registration.scope).pathname.replace(/\/$/, "");
 const withScope = (path) => `${SCOPE_PATH}${path}`;
-const APP_SHELL = [withScope("/"), withScope("/manifest.webmanifest"), withScope("/icons/radar-chat-v2.svg")];
+const APP_SHELL = [withScope("/"), withScope("/manifest.webmanifest"), withScope("/icons/radar-v3.svg")];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL.map(path => new Request(path, { cache: "reload" })))));
