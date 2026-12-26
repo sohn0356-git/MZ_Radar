@@ -527,6 +527,50 @@ export const curatedVideos = [
     "region": "global",
     "url": "https://www.youtube.com/shorts/QAuQv2xu0vs",
     "source": "https://www.youtube.com/watch?v=QAuQv2xu0vs"
+  },
+  {
+    "id": "ateez-bad-three-person-challenge",
+    "title": "에이티즈 BAD 챌린지",
+    "date": "2026-12-23",
+    "description": "권또또가 통천, 찰스엔터와 함께 BAD 안무를 추는 챌린지.",
+    "videoId": "qvBbHLZNwrc",
+    "channel": "권또또 KWONTTOTTO",
+    "region": "kr",
+    "url": "https://www.youtube.com/shorts/qvBbHLZNwrc",
+    "source": "https://www.youtube.com/watch?v=qvBbHLZNwrc"
+  },
+  {
+    "id": "wealth-floating-over-head",
+    "title": "전 재산이 머리 위에 떠다닌다면",
+    "date": "2026-12-23",
+    "description": "각자의 재산이 머리 위에 표시되는 세상을 상상한 크리스마스 이브 상황극.",
+    "videoId": "gnjxaOz9aIU",
+    "channel": "거니퍼니",
+    "region": "kr",
+    "url": "https://www.youtube.com/shorts/gnjxaOz9aIU",
+    "source": "https://www.youtube.com/watch?v=gnjxaOz9aIU"
+  },
+  {
+    "id": "giant-inflatable-chair",
+    "title": "친구들 중 혼자 초대형 의자",
+    "date": "2026-12-19",
+    "description": "친구들이 공기 주입식 의자를 만들다가 한 사람의 의자만 거대해지는 CGI 코미디.",
+    "videoId": "OQWn85i8hmk",
+    "channel": "Liam and Chloe",
+    "region": "global",
+    "url": "https://www.youtube.com/shorts/OQWn85i8hmk",
+    "source": "https://www.youtube.com/watch?v=OQWn85i8hmk"
+  },
+  {
+    "id": "tv-off-suitcase-out",
+    "title": "TV를 끄자 여행 가방을 꺼낸 아이",
+    "date": "2026-12-20",
+    "description": "엄마가 TV를 끄자 아이가 여행 가방을 꺼내는 가족 상황극.",
+    "videoId": "bhXknPeGD7I",
+    "channel": "Tenderwick",
+    "region": "global",
+    "url": "https://www.youtube.com/shorts/bhXknPeGD7I",
+    "source": "https://www.youtube.com/watch?v=bhXknPeGD7I"
   }
 ];
 // Editorial batch 2026-12-18 KST
@@ -537,3 +581,4 @@ export const curatedVideos = [
 // Editorial batch 2026-12-23 KST
 // Editorial batch 2026-12-24 KST
 // Editorial batch 2026-12-25 KST
+// Editorial batch 2026-12-26 KST
